@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-11-29T15:26:51+00:00",
+ "updated": "2026-11-29T21:15:05+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -69,7 +69,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 38
   },
   {
    "id": "elmundo",
@@ -125,7 +125,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 36
   },
   {
    "id": "eldiario",
@@ -152,8 +152,8 @@
    "type": "diario",
    "lean": "izquierda",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "count": 25
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 16
+   "count": 14
   },
   {
    "id": "elconfidencial",
@@ -181,7 +181,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 13
+   "count": 15
   },
   {
    "id": "elespanol",
@@ -195,7 +195,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 17
+   "count": 16
   },
   {
    "id": "larazon",
@@ -208,8 +208,8 @@
    "type": "diario",
    "lean": "derecha",
    "lean_basis": "estudio",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 503: Service Unavailable; no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "count": 37
   },
   {
    "id": "rtve",
@@ -220,8 +220,8 @@
    "color": "#c8102e",
    "lang": "es",
    "type": "publico",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2022-06-09T23:05+00:00); no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "count": 40
   },
   {
    "id": "europapress",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 13
+   "count": 16
   },
   {
    "id": "expansion",
@@ -260,8 +260,8 @@
    "type": "diario",
    "lean": "centroderecha",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-05T03:51+00:00); no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "count": 39
   },
   {
    "id": "marca",
@@ -285,8 +285,8 @@
    "type": "diario",
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-11-28T04:30+00:00)"
   },
   {
    "id": "xataka",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "unaaldia",
@@ -341,7 +341,7 @@
    "color": "#c0392b",
    "lang": "es",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-10-23T08:01+00:00); no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "error": "sin noticias recientes (la más nueva: 2026-10-23T08:01+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "welivesecurity",
@@ -352,7 +352,7 @@
    "color": "#0096a1",
    "lang": "es",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "bleeping",
@@ -373,8 +373,8 @@
    ],
    "color": "#e04f2e",
    "lang": "en",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-11-28T08:08+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "krebs",
@@ -396,7 +396,7 @@
    "color": "#5b2a86",
    "lang": "en",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-27T14:15+00:00); no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "error": "sin noticias recientes (la más nueva: 2026-11-27T14:15+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "databreaches",
@@ -428,8 +428,8 @@
    ],
    "color": "#c62828",
    "lang": "es",
-   "ok": false,
-   "error": "not well-formed (invalid token): line 1, column 0; no se pudo descargar: HTTP Error 503: Service Unavailable"
+   "ok": true,
+   "count": 28
   },
   {
    "id": "3djuegos",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-11-29",
-   "count": 823
+   "count": 1087
   },
   {
    "date": "2026-11-28",

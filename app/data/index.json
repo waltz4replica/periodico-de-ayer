@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-02T11:43:35+00:00",
+ "updated": "2026-12-02T16:03:46+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 26
+   "count": 29
   },
   {
    "id": "abc",
@@ -125,7 +125,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 37
   },
   {
    "id": "eldiario",
@@ -139,7 +139,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "publico",
@@ -153,7 +153,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 35
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 20
+   "count": 25
   },
   {
    "id": "elconfidencial",
@@ -181,7 +181,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 10
+   "count": 12
   },
   {
    "id": "elespanol",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "rtve",
@@ -221,7 +221,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 36
+   "count": 39
   },
   {
    "id": "europapress",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 20
+   "count": 21
   },
   {
    "id": "expansion",
@@ -260,8 +260,8 @@
    "type": "diario",
    "lean": "centroderecha",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-05T03:51+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 36
   },
   {
    "id": "marca",
@@ -271,8 +271,8 @@
    ],
    "color": "#d6001c",
    "lang": "es",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-26T13:25+00:00)"
+   "ok": true,
+   "count": 40
   },
   {
    "id": "elpaistec",
@@ -286,7 +286,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "id": "xataka",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 8
+   "count": 11
   },
   {
    "id": "xatakamovil",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 11
   },
   {
    "id": "unaaldia",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 16
+   "count": 17
   },
   {
    "id": "krebs",
@@ -384,8 +384,8 @@
    ],
    "color": "#444444",
    "lang": "en",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-21T00:36+00:00)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "therecord",
@@ -429,7 +429,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 28
+   "count": 29
   },
   {
    "id": "3djuegos",
@@ -451,7 +451,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 2
+   "count": 4
   },
   {
    "id": "insidergaming",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-02",
-   "count": 961
+   "count": 1273
   },
   {
    "date": "2026-12-01",

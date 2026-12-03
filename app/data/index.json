@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-03T15:48:02+00:00",
+ "updated": "2026-12-03T20:31:56+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 29
+   "count": 26
   },
   {
    "id": "abc",
@@ -125,7 +125,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 38
   },
   {
    "id": "eldiario",
@@ -139,7 +139,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "publico",
@@ -153,7 +153,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 36
+   "count": 38
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 27
+   "count": 26
   },
   {
    "id": "elconfidencial",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "rtve",
@@ -220,8 +220,8 @@
    "color": "#c8102e",
    "lang": "es",
    "type": "publico",
-   "ok": true,
-   "count": 39
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2022-06-09T23:05+00:00); no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "europapress",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 17
+   "count": 22
   },
   {
    "id": "expansion",
@@ -261,7 +261,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 22
+   "count": 11
   },
   {
    "id": "marca",
@@ -286,7 +286,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "xataka",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 8
+   "count": 11
   },
   {
    "id": "xatakamovil",
@@ -341,7 +341,7 @@
    "color": "#c0392b",
    "lang": "es",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-10-23T08:01+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "error": "sin noticias recientes (la más nueva: 2026-10-23T08:01+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "welivesecurity",
@@ -352,7 +352,7 @@
    "color": "#0096a1",
    "lang": "es",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "bleeping",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 14
+   "count": 16
   },
   {
    "id": "krebs",
@@ -395,8 +395,8 @@
    ],
    "color": "#5b2a86",
    "lang": "en",
-   "ok": true,
-   "count": 5
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 520: <none>; sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "databreaches",
@@ -429,7 +429,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 30
+   "count": 27
   },
   {
    "id": "3djuegos",
@@ -451,7 +451,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 6
   },
   {
    "id": "insidergaming",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-03",
-   "count": 1052
+   "count": 1268
   },
   {
    "date": "2026-12-02",

@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-05T15:29:40+00:00",
+ "updated": "2026-12-05T21:14:21+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 25
+   "count": 24
   },
   {
    "id": "abc",
@@ -111,7 +111,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "20minutos",
@@ -125,7 +125,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 37
   },
   {
    "id": "eldiario",
@@ -153,7 +153,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 14
+   "count": 27
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "elconfidencial",
@@ -181,7 +181,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 9
+   "count": 11
   },
   {
    "id": "elespanol",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 37
+   "count": 39
   },
   {
    "id": "rtve",
@@ -235,7 +235,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "bbcmundo",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 15
+   "count": 17
   },
   {
    "id": "expansion",
@@ -261,7 +261,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 34
+   "count": 27
   },
   {
    "id": "marca",
@@ -272,7 +272,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 40
+   "count": 18
   },
   {
    "id": "elpaistec",
@@ -286,7 +286,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "id": "xataka",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "id": "xatakamovil",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 9
   },
   {
    "id": "unaaldia",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 12
+   "count": 11
   },
   {
    "id": "krebs",
@@ -429,7 +429,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 26
+   "count": 29
   },
   {
    "id": "3djuegos",
@@ -451,7 +451,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 16
+   "count": 13
   },
   {
    "id": "insidergaming",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-05",
-   "count": 1022
+   "count": 1203
   },
   {
    "date": "2026-12-04",

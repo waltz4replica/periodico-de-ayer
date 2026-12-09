@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-08T23:59:27+00:00",
+ "updated": "2026-12-09T04:43:54+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 27
+   "count": 26
   },
   {
    "id": "abc",
@@ -153,7 +153,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 33
   },
   {
    "id": "infolibre",
@@ -181,7 +181,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "id": "elespanol",
@@ -195,7 +195,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 30
   },
   {
    "id": "larazon",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 36
+   "count": 35
   },
   {
    "id": "rtve",
@@ -221,7 +221,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "id": "europapress",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 17
+   "count": 18
   },
   {
    "id": "expansion",
@@ -261,7 +261,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 24
   },
   {
    "id": "marca",
@@ -285,8 +285,8 @@
    "type": "diario",
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-07T04:30+00:00)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "xataka",
@@ -308,7 +308,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 8
   },
   {
    "id": "hipertextual",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "xatakamovil",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 3
   },
   {
    "id": "unaaldia",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 13
+   "count": 10
   },
   {
    "id": "krebs",
@@ -385,7 +385,7 @@
    "color": "#444444",
    "lang": "en",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "id": "therecord",
@@ -406,8 +406,8 @@
    ],
    "color": "#8e1b1b",
    "lang": "en",
-   "ok": true,
-   "count": 10
+   "ok": false,
+   "error": "mismatched tag: line 93, column 2; sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "hibp",
@@ -429,7 +429,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 24
+   "count": 22
   },
   {
    "id": "3djuegos",
@@ -440,7 +440,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 25
+   "count": 21
   },
   {
    "id": "eurogamer",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-09",
-   "count": 587
+   "count": 683
   },
   {
    "date": "2026-12-08",

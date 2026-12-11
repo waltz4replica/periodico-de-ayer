@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-11T06:31:32+00:00",
+ "updated": "2026-12-11T10:08:47+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 23
+   "count": 25
   },
   {
    "id": "abc",
@@ -139,7 +139,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 38
   },
   {
    "id": "publico",
@@ -152,8 +152,8 @@
    "type": "diario",
    "lean": "izquierda",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 35
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 26
+   "count": 25
   },
   {
    "id": "elconfidencial",
@@ -181,7 +181,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "id": "elespanol",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "id": "rtve",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 18
+   "count": 15
   },
   {
    "id": "expansion",
@@ -261,7 +261,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 36
+   "count": 37
   },
   {
    "id": "marca",
@@ -308,7 +308,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "hipertextual",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 12
+   "count": 9
   },
   {
    "id": "xatakamovil",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 7
+   "count": 9
   },
   {
    "id": "unaaldia",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 13
+   "count": 17
   },
   {
    "id": "krebs",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-11",
-   "count": 653
+   "count": 845
   },
   {
    "date": "2026-12-10",

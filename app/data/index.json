@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-13T05:10:02+00:00",
+ "updated": "2026-12-13T08:30:53+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -83,7 +83,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 20
+   "count": 21
   },
   {
    "id": "abc",
@@ -111,7 +111,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "id": "20minutos",
@@ -139,7 +139,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 38
   },
   {
    "id": "publico",
@@ -153,7 +153,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 32
+   "count": 20
   },
   {
    "id": "infolibre",
@@ -167,7 +167,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 16
+   "count": 21
   },
   {
    "id": "elconfidencial",
@@ -209,7 +209,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "rtve",
@@ -221,7 +221,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 38
+   "count": 40
   },
   {
    "id": "europapress",
@@ -247,7 +247,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 11
+   "count": 12
   },
   {
    "id": "expansion",
@@ -261,7 +261,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 11
+   "count": 12
   },
   {
    "id": "marca",
@@ -308,7 +308,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "hipertextual",
@@ -319,7 +319,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 12
+   "count": 10
   },
   {
    "id": "xatakamovil",
@@ -330,7 +330,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "id": "unaaldia",
@@ -352,7 +352,7 @@
    "color": "#0096a1",
    "lang": "es",
    "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "bleeping",
@@ -363,7 +363,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 8
+   "count": 3
   },
   {
    "id": "thehackernews",
@@ -374,7 +374,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "id": "krebs",
@@ -396,7 +396,7 @@
    "color": "#5b2a86",
    "lang": "en",
    "ok": true,
-   "count": 4
+   "count": 2
   },
   {
    "id": "databreaches",
@@ -429,7 +429,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 17
+   "count": 20
   },
   {
    "id": "3djuegos",
@@ -479,7 +479,7 @@
  "days": [
   {
    "date": "2026-12-13",
-   "count": 508
+   "count": 650
   },
   {
    "date": "2026-12-12",

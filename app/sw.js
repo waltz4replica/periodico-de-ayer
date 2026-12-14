@@ -1,13 +1,13 @@
 /* Service worker: permite abrir la app sin conexión con la última edición descargada. */
 
-const VERSION = "v8";
+const VERSION = "v9";
 const SHELL = `shell-${VERSION}`;
 const DATA = "data";
 const ASSETS = [
   "./",
   "index.html",
-  "styles.css?v=8",
-  "app.js?v=8",
+  "styles.css?v=9",
+  "app.js?v=9",
   "manifest.webmanifest",
   "icons/icon.svg",
   "icons/icon-192.png",

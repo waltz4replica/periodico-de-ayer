@@ -454,6 +454,17 @@ function versionsOf(it) {
 
 /* ---------- tarjeta de noticia ---------- */
 
+const SEVERITY_TAGS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
+/** Etiquetas de las vulnerabilidades: gravedad CVSS, explotada (CISA KEV) y uso en ransomware. */
+function cveTags(it) {
+  return [
+    it.severity ? el("span", { class: "tag sev-" + it.severity, title: "Puntuación CVSS" },
+      `${SEVERITY_TAGS[it.severity] || it.severity}${it.score ? " " + it.score.toFixed(1) : ""}`) : null,
+    it.kev ? el("span", { class: "tag kev", title: "En el catálogo de CISA de vulnerabilidades explotadas" }, "Explotada") : null,
+    it.ransomware ? el("span", { class: "tag kev" }, "Ransomware") : null,
+  ];
+}
+
 function storyNode(it, { lead = false, compact = false, versions = true, hidden = false } = {}) {
   const src = sourceById(it.source);
   const isSaved = Boolean(saved[it.id]);
@@ -461,6 +472,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
   const tags = [
     src.type === "propaganda" ? el("span", { class: "tag propaganda" }, TYPE_TAGS.propaganda) : null,
     KIND_TAGS[it.kind] ? el("span", { class: "tag " + it.kind }, KIND_TAGS[it.kind]) : null,
+    ...cveTags(it),
   ].filter(Boolean);
 
   const img = hasImg
@@ -797,7 +809,7 @@ function pageHome() {
   const lead = take(general.filter((i) => i.image && !i.kind), 1);
   const latest = take(general.filter((i) => !i.kind), 4);
 
-  const BLOCKS = ["politica", "internacional", "economia", "tecnologia", "ciberseguridad", "videojuegos", "deportes"];
+  const BLOCKS = ["politica", "internacional", "economia", "tecnologia", "ciberseguridad", "vulnerabilidades", "videojuegos", "deportes"];
   const blocks = BLOCKS.map((cat) => {
     const items = all.filter((i) => inCat(i, cat));
     const picks = take(mixSources(items, false), 3);
@@ -924,6 +936,7 @@ const SOURCE_GROUPS = [
   { title: "Prensa de otros países", cats: ["actualidad", "politica", "internacional", "economia", "deportes"] },
   { title: "Tecnología", cats: ["tecnologia", "ia", "moviles"] },
   { title: "Ciberseguridad y data breaches", cats: ["ciberseguridad", "brechas", "leaks"] },
+  { title: "Vulnerabilidades (CVE)", cats: ["vulnerabilidades"] },
   { title: "Videojuegos", cats: ["videojuegos"] },
 ];
 

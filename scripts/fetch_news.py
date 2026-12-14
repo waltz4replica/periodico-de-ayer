@@ -264,7 +264,7 @@ def parse_feed(data: bytes, feed: dict) -> list[dict]:
         # Si el resumen solo repite el titular, no lo mostramos
         if it["summary"].lower().startswith(it["title"].lower()[:60]):
             it["summary"] = it["summary"][len(it["title"]):].lstrip(" .-–—:")
-        it["summary"] = clean_summary(it["summary"])
+        it["summary"] = "" if feed.get("no_summary") else clean_summary(it["summary"])
         if feed.get("strip_suffix") and it["title"].endswith(feed["strip_suffix"]):
             it["title"] = it["title"][: -len(feed["strip_suffix"])].strip()
             it["summary"] = ""  # en Google News el resumen solo repite el titular
@@ -272,6 +272,88 @@ def parse_feed(data: bytes, feed: dict) -> list[dict]:
         it["source"] = feed["id"]
         result.append(it)
     return result
+
+
+
+# ---------------------------------------------------------------- vulnerabilidades (NVD y CISA KEV)
+
+NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+SEVERITY_ES = {"CRITICAL": "critica", "HIGH": "alta", "MEDIUM": "media", "LOW": "baja"}
+
+
+def first_sentence(text: str, limit: int = 120) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", text)
+    out = m.group(1) if m and len(m.group(1)) >= 30 else text
+    return out if len(out) <= limit else out[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def cvss_of(cve: dict) -> tuple[float, str]:
+    """La puntuación CVSS más alta publicada (v4.0, v3.1 o v3.0) y su gravedad."""
+    best = (0.0, "")
+    for key in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30"):
+        for m in cve.get("metrics", {}).get(key, []):
+            data = m.get("cvssData", {})
+            score = float(data.get("baseScore") or 0)
+            if score > best[0]:
+                best = (score, data.get("baseSeverity", ""))
+    return best
+
+
+def cve_item(feed: dict, cve_id: str, title: str, summary: str, date: datetime | None, **extra) -> dict:
+    link = f"https://nvd.nist.gov/vuln/detail/{cve_id}"
+    if summary.startswith(title):  # no repetir en el resumen la frase que ya es el titular
+        summary = summary[len(title):].strip()
+    return {"title": f"{cve_id}: {title}", "link": link, "summary": clean_text(summary),
+            "image": "", "date": date, "source": feed["id"],
+            "id": hashlib.sha1(link.encode()).hexdigest()[:12], **extra}
+
+
+def read_nvd(feed: dict, now: datetime, max_age: timedelta) -> list[dict]:
+    """CVE publicadas en el NVD en el periodo, solo las graves (o explotadas)."""
+    fmt = "%Y-%m-%dT%H:%M:%S.000"
+    start, end = (now - max_age).strftime(fmt), now.strftime(fmt)
+    min_score = float(feed.get("min_score", 9.0))
+    out, index = [], 0
+    while True:
+        url = (f"{NVD_API}?pubStartDate={start}&pubEndDate={end}&noRejected"
+               f"&resultsPerPage=2000&startIndex={index}")
+        data = json.loads(fetch(url, timeout=60))
+        vulns = data.get("vulnerabilities", [])
+        for v in vulns:
+            cve = v.get("cve", {})
+            score, sev = cvss_of(cve)
+            kev = bool(cve.get("cisaExploitAdd"))
+            if score < min_score and not kev:
+                continue
+            desc = next((d["value"] for d in cve.get("descriptions", []) if d.get("lang") == "en"), "")
+            out.append(cve_item(feed, cve["id"], first_sentence(desc), desc,
+                                parse_date(cve.get("published", "") + "Z"),
+                                score=score, severity=SEVERITY_ES.get(sev, ""), **({"kev": True} if kev else {})))
+        index += len(vulns)
+        if not vulns or index >= data.get("totalResults", 0) or index >= 6000:
+            break
+        time.sleep(6)  # sin clave, el NVD permite 5 peticiones cada 30 s
+    out.sort(key=lambda it: it["score"], reverse=True)
+    return out[: feed.get("max", 40)]
+
+
+def read_kev(feed: dict, now: datetime, max_age: timedelta) -> list[dict]:
+    """Catálogo de CISA de vulnerabilidades que se están explotando ya (KEV)."""
+    data = json.loads(fetch(feed["url"], timeout=60))
+    out = []
+    for v in data.get("vulnerabilities", []):
+        date = parse_date(v.get("dateAdded", "") + "T00:00:00Z")
+        if not date or now - date > max_age:
+            continue
+        ransomware = v.get("knownRansomwareCampaignUse") == "Known"
+        out.append(cve_item(feed, v["cveID"], v.get("vulnerabilityName") or v.get("product", ""),
+                            v.get("shortDescription", ""), date, kev=True,
+                            **({"ransomware": True} if ransomware else {})))
+    return out
+
+
+API_READERS = {"nvd": read_nvd, "kev": read_kev}
 
 
 def google_news_url(site: str, hours: float) -> str:
@@ -286,6 +368,14 @@ def read_feed(feed: dict, now: datetime, max_age: timedelta) -> tuple[dict, list
     Si la fuente tiene «site», la última reserva es una búsqueda de ese sitio en Google News.
     """
     max_age = timedelta(hours=feed.get("max_age_hours", max_age.total_seconds() / 3600))
+    if feed.get("api") in API_READERS:
+        try:
+            items = API_READERS[feed["api"]](feed, now, max_age)
+        except Exception as exc:  # noqa: BLE001
+            print(f"✘ {feed['name']}: {exc}", file=sys.stderr)
+            return {"ok": False, "error": str(exc)[:200]}, []
+        print(f"✔ {feed['name']}: {len(items)} vulnerabilidades")
+        return {"ok": True, "count": len(items)}, items
     urls = [feed["url"], *feed.get("fallbacks", [])]
     if feed.get("site"):
         urls.append(google_news_url(feed["site"], max_age.total_seconds() / 3600))
@@ -343,6 +433,8 @@ class Categorizer:
 
     def __call__(self, item: dict) -> list[str]:
         base = self.feed_cats.get(item["source"]) or as_list(item.get("cats"))[:1]
+        if any(self.cats.get(c, {}).get("isolated") for c in base):
+            return [c for c in base if c in self.cats]
         found = list(base)
         own = set(self.with_parents(base))
         # En las fuentes generalistas solo miramos el titular: el resumen suele mencionar

@@ -568,11 +568,16 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tag.patrocinado { background: #fbe9c8; color: #7a4a00; }
 .tag.propaganda { background: #f6d3d1; color: #8f1d17; }
 .tag.publico, .tag.agencia { background: var(--chip); color: var(--ink-2); }
+.tag.sev-critica, .tag.kev { background: #f6d3d1; color: #8f1d17; }
+.tag.sev-alta { background: #fbe0c8; color: #7a3a00; }
+.tag.sev-media, .tag.sev-baja { background: var(--chip); color: var(--ink-2); }
 
 @media (prefers-color-scheme: dark) {
   .tag.opinion { background: #3a2c52; color: #d9c8f5; }
   .tag.patrocinado { background: #4a3714; color: #f3d499; }
   .tag.propaganda { background: #521f1c; color: #f5c1bc; }
+  .tag.sev-critica, .tag.kev { background: #521f1c; color: #f5c1bc; }
+  .tag.sev-alta { background: #4d2e12; color: #f5cfa8; }
 }
 
 .lean-bar { display: inline-flex; gap: 2px; flex: none; vertical-align: middle; }

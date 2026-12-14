@@ -16,6 +16,13 @@ aplicaciones y sin servidor propio.
 - **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Ars Technica, The Verge, The Register, Xataka Móvil, Una al día,
   WeLiveSecurity, BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
   Have I Been Pwned, Vandal, 3DJuegos, Eurogamer, Insider Gaming y VGC (las marcadas «EN» están en inglés).
+- **Fuentes técnicas**: Hacker News (Y Combinator), LWN.net, Phoronix, MuyLinux, GitHub Blog, Cloudflare,
+  Simon Willison y Hugging Face; en ciberseguridad, INCIBE-CERT, Segu-Info, Hackplayers, avisos de CISA,
+  SANS ISC, SecurityWeek, Dark Reading, Cisco Talos, Unit 42, Securelist, Project Zero y Schneier.
+- **Vulnerabilidades (CVE)**: cada día, las CVE críticas (CVSS 9 o más) publicadas en el NVD y las que
+  CISA añade a su catálogo de vulnerabilidades explotadas (KEV), con etiquetas de gravedad, «Explotada» y
+  «Ransomware». Están en Tecnología → Vulnerabilidades y en la portada. La nota mínima se cambia con
+  `min_score` en `feeds.json`.
 - **Organizada como una app**: barra inferior (Portada, Política, Tecnología, Juegos, Guardadas), menú
   lateral con todas las secciones, portada por bloques y filtros en una hoja aparte.
 - **Hemeroteca**: guarda las ediciones de los últimos 30 días.

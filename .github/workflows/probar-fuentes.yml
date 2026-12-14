@@ -1,0 +1,56 @@
+name: Probar fuentes
+
+# En cada pull request que toque las fuentes o el lector, descarga todas las fuentes en una
+# carpeta temporal y dice cuáles responden. No guarda ni publica nada.
+on:
+  pull_request:
+    paths:
+      - "feeds.json"
+      - "scripts/**"
+      - ".github/workflows/probar-fuentes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Descargar todas las fuentes (sin publicar)
+        env:
+          DATA_DIR: ${{ runner.temp }}/datos
+        run: python scripts/fetch_news.py || true
+
+      - name: Resumen
+        env:
+          DATA_DIR: ${{ runner.temp }}/datos
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import glob, json, os, collections
+          d = os.environ["DATA_DIR"]
+          idx = json.load(open(f"{d}/index.json"))
+          day = json.load(open(f"{d}/{idx['days'][0]['date']}.json")) if idx["days"] else {"items": []}
+          n = collections.Counter(i["source"] for i in day["items"])
+          cats = collections.Counter(c for i in day["items"] for c in i.get("cats", []))
+          bad = [s for s in idx["sources"] if not s.get("ok")]
+          print(f"## Fuentes: {len(idx['sources']) - len(bad)} de {len(idx['sources'])} responden\n")
+          print("| Fuente | Estado | Noticias |\n|---|---|---|")
+          for s in sorted(idx["sources"], key=lambda s: (bool(s.get("ok")), s["name"])):
+              estado = "✅" if s.get("ok") else "❌ " + s.get("error", "")[:90].replace("|", "/")
+              print(f"| {s['name']} | {estado} | {n.get(s['id'], 0)} |")
+          print("\n## Noticias por sección\n")
+          for c, k in cats.most_common():
+              print(f"- {c}: {k}")
+          vul = [i for i in day["items"] if "vulnerabilidades" in i.get("cats", [])][:8]
+          if vul:
+              print("\n## Ejemplos de vulnerabilidades\n")
+              for i in vul:
+                  print(f"- {i['title'][:110]} ({i.get('severity', '')} {i.get('score', '')}{', explotada' if i.get('kev') else ''})")
+          PY

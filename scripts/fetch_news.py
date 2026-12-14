@@ -281,10 +281,22 @@ NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 SEVERITY_ES = {"CRITICAL": "critica", "HIGH": "alta", "MEDIUM": "media", "LOW": "baja"}
 
 
-def first_sentence(text: str, limit: int = 120) -> str:
+def first_sentence(text: str, limit: int = 140) -> str:
+    """Un titular a partir de la descripción de la CVE.
+
+    Cambia la frase de presentación («X is a library for…») por el nombre del producto y, si la primera frase dice poco
+    («A vulnerability was found in X.»), le añade la siguiente.
+    """
     text = re.sub(r"\s+", " ", text).strip()
-    m = re.match(r"(.+?[.!?])(\s|$)", text)
-    out = m.group(1) if m and len(m.group(1)) >= 30 else text
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text)
+    intro = re.match(r"^([^.]{0,60}?) (is|are) (an?|the) ", parts[0])
+    if len(parts) > 1 and intro:
+        parts = [intro.group(1) + ": " + parts[1], *parts[2:]]  # «X: Prior to 1.2, …»
+    out = parts[0]
+    for extra in parts[1:]:
+        if len(out) >= 80:
+            break
+        out += " " + extra
     return out if len(out) <= limit else out[:limit].rsplit(" ", 1)[0] + "…"
 
 

@@ -13,8 +13,8 @@ aplicaciones y sin servidor propio.
   su país.
 - **Categorías**: Actualidad, Política, Tecnología, IA, Ciberseguridad, Data breaches, Leaks, Videojuegos,
   Móviles y gadgets, Internacional, Economía y Deportes. La app recuerda la última que elegiste.
-- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Ars Technica, The Verge, The Register, Xataka Móvil, Una al día,
-  WeLiveSecurity, BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
+- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Ars Technica, The Verge, The Register, Xataka Móvil,
+  BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
   Have I Been Pwned, Vandal, 3DJuegos, Eurogamer, Insider Gaming y VGC (las marcadas «EN» están en inglés).
 - **Fuentes técnicas**: Hacker News (Y Combinator), LWN.net, Phoronix, MuyLinux, GitHub Blog, Cloudflare,
   Simon Willison y Hugging Face; en ciberseguridad, INCIBE-CERT, Segu-Info, Hackplayers, avisos de CISA,

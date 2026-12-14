@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-14T18:40:30+00:00",
+ "updated": "2026-12-14T19:44:35+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -27,6 +27,11 @@
   {
    "id": "brechas",
    "name": "Data breaches",
+   "parent": "tecnologia"
+  },
+  {
+   "id": "vulnerabilidades",
+   "name": "Vulnerabilidades (CVE)",
    "parent": "tecnologia"
   },
   {
@@ -153,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 39
   },
   {
    "id": "infolibre",
@@ -181,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "elespanol",
@@ -209,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "rtve",
@@ -246,8 +251,149 @@
    "color": "#b80000",
    "lang": "es",
    "type": "publico",
+   "country": "Reino Unido",
    "ok": true,
-   "count": 16
+   "count": 17
+  },
+  {
+   "id": "france24",
+   "name": "France 24",
+   "category": [
+    "internacional"
+   ],
+   "color": "#00a1e4",
+   "lang": "es",
+   "type": "publico",
+   "country": "Francia",
+   "ok": true,
+   "count": 24
+  },
+  {
+   "id": "dw",
+   "name": "DW",
+   "category": [
+    "internacional"
+   ],
+   "color": "#05141f",
+   "lang": "es",
+   "type": "publico",
+   "country": "Alemania",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "id": "euronews",
+   "name": "Euronews",
+   "category": [
+    "internacional"
+   ],
+   "color": "#003399",
+   "lang": "es",
+   "type": "diario",
+   "lean": "centro",
+   "lean_basis": "estimacion",
+   "country": "Unión Europea",
+   "ok": true,
+   "count": 25
+  },
+  {
+   "id": "cnnespanol",
+   "name": "CNN en Español",
+   "category": [
+    "internacional"
+   ],
+   "color": "#cc0000",
+   "lang": "es",
+   "type": "diario",
+   "lean": "centroizquierda",
+   "lean_basis": "estimacion",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 22
+  },
+  {
+   "id": "infobae",
+   "name": "Infobae",
+   "category": [
+    "internacional"
+   ],
+   "color": "#f68e1e",
+   "lang": "es",
+   "type": "diario",
+   "lean": "centroderecha",
+   "lean_basis": "estimacion",
+   "country": "Argentina",
+   "ok": true,
+   "count": 25
+  },
+  {
+   "id": "reuters",
+   "name": "Reuters",
+   "category": [
+    "internacional"
+   ],
+   "color": "#ff8000",
+   "lang": "en",
+   "type": "agencia",
+   "country": "Reino Unido",
+   "ok": true,
+   "count": 25
+  },
+  {
+   "id": "apnews",
+   "name": "AP",
+   "category": [
+    "internacional"
+   ],
+   "color": "#e4002b",
+   "lang": "en",
+   "type": "agencia",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 21
+  },
+  {
+   "id": "guardian",
+   "name": "The Guardian",
+   "category": [
+    "internacional"
+   ],
+   "color": "#052962",
+   "lang": "en",
+   "type": "diario",
+   "lean": "centroizquierda",
+   "lean_basis": "estimacion",
+   "country": "Reino Unido",
+   "ok": true,
+   "count": 17
+  },
+  {
+   "id": "politicoeu",
+   "name": "Politico Europe",
+   "category": [
+    "internacional"
+   ],
+   "color": "#dc0d15",
+   "lang": "en",
+   "type": "diario",
+   "lean": "centro",
+   "lean_basis": "estimacion",
+   "country": "Unión Europea",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "id": "aljazeera",
+   "name": "Al Jazeera",
+   "category": [
+    "internacional"
+   ],
+   "color": "#fa9000",
+   "lang": "en",
+   "type": "publico",
+   "country": "Catar",
+   "ok": true,
+   "count": 25
   },
   {
    "id": "expansion",
@@ -319,7 +465,140 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 13
+   "count": 14
+  },
+  {
+   "id": "arstechnica",
+   "name": "Ars Technica",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#ff4e00",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 8
+  },
+  {
+   "id": "theverge",
+   "name": "The Verge",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#5200ff",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "id": "theregister",
+   "name": "The Register",
+   "category": [
+    "tecnologia",
+    "ciberseguridad"
+   ],
+   "color": "#cc0000",
+   "lang": "en",
+   "country": "Reino Unido",
+   "ok": true,
+   "count": 21
+  },
+  {
+   "id": "hnews",
+   "name": "Hacker News (Y Combinator)",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#ff6600",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 8
+  },
+  {
+   "id": "lwn",
+   "name": "LWN.net",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#ffcc00",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "id": "phoronix",
+   "name": "Phoronix",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#3b7d23",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 15
+  },
+  {
+   "id": "muylinux",
+   "name": "MuyLinux",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#e95420",
+   "lang": "es",
+   "country": "España",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "id": "githubblog",
+   "name": "GitHub Blog",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#24292f",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare Blog",
+   "category": [
+    "tecnologia"
+   ],
+   "color": "#f38020",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "id": "simonw",
+   "name": "Simon Willison",
+   "category": [
+    "ia"
+   ],
+   "color": "#7a3e9d",
+   "lang": "en",
+   "country": "Reino Unido",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "id": "huggingface",
+   "name": "Hugging Face Blog",
+   "category": [
+    "ia"
+   ],
+   "color": "#ffb000",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 10
   },
   {
    "id": "xatakamovil",
@@ -333,28 +612,6 @@
    "count": 9
   },
   {
-   "id": "unaaldia",
-   "name": "Una al día",
-   "category": [
-    "ciberseguridad"
-   ],
-   "color": "#c0392b",
-   "lang": "es",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-10-23T08:01+00:00); sin noticias recientes (la más nueva: sin fecha)"
-  },
-  {
-   "id": "welivesecurity",
-   "name": "WeLiveSecurity",
-   "category": [
-    "ciberseguridad"
-   ],
-   "color": "#0096a1",
-   "lang": "es",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-11-16T18:10+00:00); sin noticias recientes (la más nueva: sin fecha)"
-  },
-  {
    "id": "bleeping",
    "name": "BleepingComputer",
    "category": [
@@ -363,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 8
+   "count": 9
   },
   {
    "id": "thehackernews",
@@ -399,6 +656,152 @@
    "count": 5
   },
   {
+   "id": "incibe",
+   "name": "INCIBE-CERT",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#0b5aa2",
+   "lang": "es",
+   "type": "publico",
+   "country": "España",
+   "ok": true,
+   "count": 8
+  },
+  {
+   "id": "seguinfo",
+   "name": "Segu-Info",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#1b6e3a",
+   "lang": "es",
+   "country": "Argentina",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "id": "hackplayers",
+   "name": "Hackplayers",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#222222",
+   "lang": "es",
+   "country": "España",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "id": "cisa",
+   "name": "CISA Avisos",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#0d2c6c",
+   "lang": "en",
+   "type": "publico",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "id": "sansisc",
+   "name": "SANS ISC",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#9e1b32",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "id": "securityweek",
+   "name": "SecurityWeek",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#00539b",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "id": "darkreading",
+   "name": "Dark Reading",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#6b1fb1",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "id": "talos",
+   "name": "Cisco Talos",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#049fd9",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "id": "unit42",
+   "name": "Unit 42",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#fa582d",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "id": "securelist",
+   "name": "Securelist",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#00a88e",
+   "lang": "en",
+   "country": "Rusia",
+   "ok": true,
+   "count": 4
+  },
+  {
+   "id": "projectzero",
+   "name": "Project Zero",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#4285f4",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "id": "schneier",
+   "name": "Schneier on Security",
+   "category": [
+    "ciberseguridad"
+   ],
+   "color": "#555555",
+   "lang": "en",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 7
+  },
+  {
    "id": "databreaches",
    "name": "DataBreaches.net",
    "category": [
@@ -419,6 +822,32 @@
    "lang": "en",
    "ok": true,
    "count": 2
+  },
+  {
+   "id": "kev",
+   "name": "CISA KEV (explotadas)",
+   "category": [
+    "vulnerabilidades"
+   ],
+   "color": "#b3261e",
+   "lang": "en",
+   "type": "publico",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 11
+  },
+  {
+   "id": "nvd",
+   "name": "NVD (CVE críticas)",
+   "category": [
+    "vulnerabilidades"
+   ],
+   "color": "#2b4a7e",
+   "lang": "en",
+   "type": "publico",
+   "country": "Estados Unidos",
+   "ok": true,
+   "count": 35
   },
   {
    "id": "vandal",
@@ -451,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "insidergaming",
@@ -479,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-14",
-   "count": 1223
+   "count": 1683
   },
   {
    "date": "2026-12-13",

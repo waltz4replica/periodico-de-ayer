@@ -35,7 +35,13 @@ aplicaciones y sin servidor propio.
   5 ejemplos de cada tipo oculta solo las noticias que se parecen a lo que descartas, con su porcentaje
   en **Ocultas**. Nivel *Suave*, *Normal* o *Estricto* (o desactivado) en **Ajustes**. Recuperar una
   noticia oculta también le enseña.
-- **Ajustes**: tamaño de letra, noticias en inglés, filtro de publicidad y filtro automático.
+- **Tu espacio** (pestaña «Tú»): saludo, tus números (leídas, guardadas, descartadas), **temas que sigues**
+  (personas, empresas, productos…; sirve también para vigilar CVE de lo que usas), **medios que sigues**,
+  lo que más lees y la lista **Para ti**, que además sale arriba en la portada.
+- **Ajustes**: nombre, tema claro/oscuro/automático, tamaño de letra, imágenes (ahorro de datos),
+  qué secciones salen en la portada y en qué orden, qué tres pestañas hay en la barra inferior,
+  noticias en inglés, filtro de publicidad, filtro automático, y **copia de seguridad** (exportar e
+  importar todo para pasarlo a otro móvil) o borrar tus datos.
 - **Buscador**, **noticias guardadas** para leer luego, noticias leídas en gris y **modo oscuro** automático.
 - **Funciona sin conexión** con la última edición descargada.
 

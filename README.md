@@ -8,11 +8,21 @@ aplicaciones y sin servidor propio.
 - **Varios periódicos juntos**: El País, El Mundo, ABC, La Vanguardia, 20minutos, elDiario.es, RTVE,
   Europa Press, BBC Mundo, Expansión, Marca, Público, infoLibre, El Confidencial, El Español y La Razón.
   Se pueden filtrar por periódico y por orientación.
+- **Prensa de otros países**: France 24, DW, Euronews, CNN en Español e Infobae (en español), y Reuters,
+  AP, The Guardian, Politico Europe y Al Jazeera (en inglés). Salen en Internacional y en Medios, con
+  su país.
 - **Categorías**: Actualidad, Política, Tecnología, IA, Ciberseguridad, Data breaches, Leaks, Videojuegos,
   Móviles y gadgets, Internacional, Economía y Deportes. La app recuerda la última que elegiste.
-- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Xataka Móvil, Una al día,
-  WeLiveSecurity, BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
+- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Ars Technica, The Verge, The Register, Xataka Móvil,
+  BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
   Have I Been Pwned, Vandal, 3DJuegos, Eurogamer, Insider Gaming y VGC (las marcadas «EN» están en inglés).
+- **Fuentes técnicas**: Hacker News (Y Combinator), LWN.net, Phoronix, MuyLinux, GitHub Blog, Cloudflare,
+  Simon Willison y Hugging Face; en ciberseguridad, INCIBE-CERT, Segu-Info, Hackplayers, avisos de CISA,
+  SANS ISC, SecurityWeek, Dark Reading, Cisco Talos, Unit 42, Securelist, Project Zero y Schneier.
+- **Vulnerabilidades (CVE)**: cada día, las CVE críticas (CVSS 9 o más) publicadas en el NVD y las que
+  CISA añade a su catálogo de vulnerabilidades explotadas (KEV), con etiquetas de gravedad, «Explotada» y
+  «Ransomware». Están en Tecnología → Vulnerabilidades y en la portada. La nota mínima se cambia con
+  `min_score` en `feeds.json`.
 - **Organizada como una app**: barra inferior (Portada, Política, Tecnología, Juegos, Guardadas), menú
   lateral con todas las secciones, portada por bloques y filtros en una hoja aparte.
 - **Hemeroteca**: guarda las ediciones de los últimos 30 días.
@@ -20,7 +30,18 @@ aplicaciones y sin servidor propio.
 - **«No me interesa»**: el ojo tachado de cada noticia la oculta junto con las que cuenten lo mismo, o
   silencia un tema (una palabra del titular) o un medio. Todo lo oculto queda en **Ocultas**, en el menú,
   desde donde se puede recuperar. Se guarda solo en tu móvil.
-- **Ajustes**: tamaño de letra, noticias en inglés y filtro de publicidad.
+- **Filtro que aprende**: con lo que marcas como «No me interesa» (y lo que abres o guardas, como
+  ejemplo de lo que sí te interesa) entrena en el propio móvil un clasificador bayesiano. A partir de
+  5 ejemplos de cada tipo oculta solo las noticias que se parecen a lo que descartas, con su porcentaje
+  en **Ocultas**. Nivel *Suave*, *Normal* o *Estricto* (o desactivado) en **Ajustes**. Recuperar una
+  noticia oculta también le enseña.
+- **Tu espacio** (pestaña «Tú»): saludo, tus números (leídas, guardadas, descartadas), **temas que sigues**
+  (personas, empresas, productos…; sirve también para vigilar CVE de lo que usas), **medios que sigues**,
+  lo que más lees y la lista **Para ti**, que además sale arriba en la portada.
+- **Ajustes**: nombre, tema claro/oscuro/automático, tamaño de letra, imágenes (ahorro de datos),
+  qué secciones salen en la portada y en qué orden, qué tres pestañas hay en la barra inferior,
+  noticias en inglés, filtro de publicidad, filtro automático, y **copia de seguridad** (exportar e
+  importar todo para pasarlo a otro móvil) o borrar tus datos.
 - **Buscador**, **noticias guardadas** para leer luego, noticias leídas en gris y **modo oscuro** automático.
 - **Funciona sin conexión** con la última edición descargada.
 

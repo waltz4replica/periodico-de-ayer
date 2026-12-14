@@ -56,7 +56,12 @@ const store = {
   },
 };
 
-const DEFAULT_SETTINGS = { zoom: 1, english: true, hideAds: true };
+const HOME_BLOCKS = ["politica", "internacional", "economia", "tecnologia", "ciberseguridad", "vulnerabilidades", "videojuegos", "deportes"];
+const DEFAULT_SETTINGS = {
+  zoom: 1, english: true, hideAds: true, autoFilter: 0.85,
+  theme: "auto", images: true, forYou: true,
+  homeBlocks: HOME_BLOCKS, tabs: ["politica", "tecnologia", "videojuegos"],
+};
 
 const state = {
   index: null,
@@ -74,19 +79,121 @@ const state = {
 
 let saved = store.get("saved", {});        // id -> noticia
 
+/* Tu espacio: nombre, temas y medios que sigues */
+let profile = { name: "", terms: [], sources: [], ...store.get("profile", {}) };
+let followCache = null;
+function saveProfile() {
+  store.set("profile", profile);
+  followCache = null;
+}
+/** El tema o medio que sigues y aparece en la noticia, o null. */
+function followMatch(it, termsOnly = false) {
+  if (!followCache) {
+    followCache = profile.terms.map((t) => [t, new RegExp(`(^|[^a-z0-9ñ])${normalize(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9ñ])`)]);
+  }
+  if (!termsOnly && profile.sources.includes(it.source)) return sourceById(it.source).name;
+  if (!followCache.length) return null;
+  const hay = normalize(`${it.title} ${it.summary || ""}`);
+  for (const [t, re] of followCache) if (re.test(hay)) return t;
+  return null;
+}
+
 /* Lo que la persona ha pedido no ver («No me interesa») */
 let muted = { dismissed: {}, terms: [], sources: [], allow: [], labels: {}, ...store.get("muted", {}) };
 const termLabel = (t) => muted.labels?.[t] || t;
 function saveMuted() {
   store.set("muted", muted);
+  modelCache = null;
   reasonCache = { edition: null, map: new Map() };
 }
 let read = new Set(store.get("read", []));  // ids leídas
 
-function markRead(id) {
-  if (read.has(id)) return;
-  read.add(id);
+/* Noticias que abres: el filtro automático las usa como ejemplos de lo que sí te interesa */
+let liked = store.get("liked", []);
+
+const sample = (it) => ({ id: it.id, title: it.title, summary: (it.summary || "").slice(0, 200),
+  source: it.source, cats: catsOf(it), kind: it.kind || "" });
+
+function markRead(it) {
+  if (read.has(it.id)) return;
+  read.add(it.id);
   store.set("read", [...read].slice(-1500));
+  liked = [...liked.filter((x) => x.id !== it.id), sample(it)].slice(-600);
+  store.set("liked", liked);
+  modelCache = null; // se reentrena en el próximo pintado (no oculta nada de la página que estás leyendo)
+}
+
+/* ---------- filtro automático (Naive Bayes entrenado en el propio móvil) ----------
+   Ejemplos negativos: lo que marcas como «No me interesa».
+   Ejemplos positivos: lo que abres, guardas o rescatas de «Ocultas».
+   Para cada noticia calcula la probabilidad de que no te interese. */
+
+const MIN_EXAMPLES = 5;
+const FILTER_LEVELS = [[0, "Desactivado"], [0.92, "Suave"], [0.85, "Normal"], [0.75, "Estricto"]];
+
+function features(it) {
+  const f = new Set();
+  for (const w of tokens(it.title)) f.add("w:" + w);
+  for (const w of tokens(it.summary || "")) f.add("w:" + w);
+  f.add("s:" + it.source);
+  for (const c of it.cats || catsOf(it)) f.add("c:" + c);
+  if (it.kind) f.add("k:" + it.kind);
+  return f;
+}
+
+let modelCache = null;
+function model() {
+  if (modelCache !== null) return modelCache || null;
+  const neg = Object.values(muted.dismissed);
+  const pos = [...liked, ...Object.values(saved)];
+  if (neg.length < MIN_EXAMPLES || pos.length < MIN_EXAMPLES) { modelCache = false; return null; }
+  const count = (list) => {
+    const m = new Map();
+    for (const it of list) for (const f of features(it)) m.set(f, (m.get(f) || 0) + 1);
+    return m;
+  };
+  const cn = count(neg), cp = count(pos);
+  modelCache = { cn, cp, nn: neg.length, np: pos.length };
+  return modelCache;
+}
+
+/** Probabilidad (0-1) de que la noticia no te interese; null si el filtro aún no tiene ejemplos. */
+function junkProb(it) {
+  const m = model();
+  if (!m) return null;
+  // Bernoulli simplificado: solo las características presentes, con suavizado de Laplace
+  let logit = Math.log(m.nn / m.np);
+  for (const f of features(it)) {
+    const seenN = m.cn.get(f) || 0, seenP = m.cp.get(f) || 0;
+    // Solo cuenta lo visto al menos dos veces: lo nunca visto empujaría hacia la clase pequeña,
+    // y lo visto una vez es casi siempre casualidad
+    if (seenN + seenP < 2) continue;
+    const pn = ((m.cn.get(f) || 0) + 1) / (m.nn + 2);
+    const pp = ((m.cp.get(f) || 0) + 1) / (m.np + 2);
+    // Las secciones y tipos son muy amplios: pesan menos que las palabras y el medio
+    logit += Math.log(pn / pp) * (f[0] === "c" || f[0] === "k" ? 0.75 : 1);
+  }
+  return 1 / (1 + Math.exp(-logit));
+}
+
+/** Rasgos que el filtro más asocia con lo que no te interesa, para enseñarlos. */
+function junkSignals(limit = 10) {
+  const m = model();
+  if (!m) return [];
+  const out = [];
+  for (const [f, n] of m.cn) {
+    if (n < 2) continue;
+    const ratio = Math.log(((n + 1) / (m.nn + 2)) / (((m.cp.get(f) || 0) + 1) / (m.np + 2)));
+    if (ratio > 0.7) out.push([f, ratio]);
+  }
+  out.sort((a, b) => b[1] - a[1]);
+  return out.slice(0, limit).map(([f]) => {
+    const [type, value] = [f.slice(0, 1), f.slice(2)];
+    if (type === "s") return sourceById(value).name;
+    if (type === "c") return catName(value);
+    if (type === "k") return KIND_TAGS[value] || value;
+    return value;
+  });
 }
 
 /* ---------- formato de fechas ---------- */
@@ -152,8 +259,19 @@ const ICONS = {
   filtro: '<path d="M4 6h16M7 12h10M10 18h4"/>',
   chevron: '<path d="m9 6 6 6-6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
+  up: '<path d="m6 15 6-6 6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
+  yo: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  estrella: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  seccion: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
+  internacional: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5"/>',
+  economia: '<path d="M4 19.5h16M6.5 16v-4M11 16V8M15.5 16v-6M20 5l-4.5 4-3-2.5L6.5 11"/>',
+  deportes: '<circle cx="12" cy="12" r="8.5"/><path d="m12 7.5 4 3-1.5 4.5h-5L8 10.5zM12 3.5v4M20 10l-4 .5M17 19l-2.5-4M7 19l2.5-4M4 10l4 .5"/>',
+  ciberseguridad: '<path d="M12 3.5 19.5 6v5.5c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  vulnerabilidades: '<path d="M12 3.5 19.5 6v5.5c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6z"/><path d="M12 8.5v4.5M12 16v.01"/>',
+  ia: '<path d="M12 4l1.8 4.7L18.5 10.5l-4.7 1.8L12 17l-1.8-4.7L5.5 10.5l4.7-1.8zM18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+  moviles: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/>',
   ocultas: '<path d="M3.5 3.5l17 17M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.4 4.2 9.4 6-.4.8-1.3 2-2.5 3.2M6.4 7.7C4.5 9 3.1 11 2.6 12c1 1.8 4.4 6 9.4 6 1.7 0 3.2-.5 4.5-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
 };
 
@@ -211,6 +329,11 @@ function hiddenReason(it) {
         for (const w of tok) if (dt.has(w)) shared++;
         if (shared >= 3 && shared / Math.min(tok.size, dt.size || 1) >= 0.5) { reason = "Parecida a una que ocultaste"; break; }
       }
+      const level = state.settings.autoFilter;
+      if (!reason && level) {
+        const p = junkProb(it);
+        if (p != null && p >= level) reason = `El filtro cree que no te interesa: ${Math.round(p * 100)} %`;
+      }
     }
   }
   cache.set(it.id, reason);
@@ -257,7 +380,9 @@ function openDismissSheet(it, node) {
     el("p", { class: "sheet-note" }, "Lo que ocultes queda guardado en «Ocultas», en el menú, por si quieres recuperarlo."),
     el("div", { class: "option-list" },
       option("Ocultar esta noticia", "También se ocultarán las que cuenten lo mismo", () => {
-        muted.dismissed[it.id] = { id: it.id, title: it.title, source: it.source, link: it.link, date: it.date };
+        muted.dismissed[it.id] = { ...sample(it), link: it.link, date: it.date };
+        liked = liked.filter((x) => x.id !== it.id);
+        store.set("liked", liked);
         const ids = Object.keys(muted.dismissed);
         if (ids.length > 400) delete muted.dismissed[ids[0]];
         done("Noticia ocultada", () => { delete muted.dismissed[it.id]; });
@@ -324,7 +449,10 @@ const leanSwatch = (id) => el("span", { class: "lean-bar mini", "aria-hidden": "
 const STOP = new Set(("para como tras sobre entre desde hasta este esta estos estas pero porque cuando donde " +
   "todo todos toda todas anos dice segun hace puede sera sido tiene tienen nuevo nueva ante contra solo " +
   "mas menos muy otra otro otros otras cada ahora hacer hecho ser estan esta fue han hay sus del las los una " +
-  "unos unas que con por sin les nos asi aunque mientras como quien cual").split(" "));
+  "unos unas que con por sin les nos asi aunque mientras como quien cual " +
+  // inglés (fuentes de tecnología y videojuegos) y restos de los feeds
+  "with that this from have will your their about after into more than what when which were been " +
+  "says said post appeared first read full story also just like they them there here").split(" "));
 
 const tokens = (title) =>
   new Set(normalize(title).split(/[^a-z0-9ñ]+/).filter((w) => w.length > 3 && !STOP.has(w)));
@@ -361,13 +489,26 @@ function versionsOf(it) {
 
 /* ---------- tarjeta de noticia ---------- */
 
+const SEVERITY_TAGS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
+/** Etiquetas de las vulnerabilidades: gravedad CVSS, explotada (CISA KEV) y uso en ransomware. */
+function cveTags(it) {
+  return [
+    it.severity ? el("span", { class: "tag sev-" + it.severity, title: "Puntuación CVSS" },
+      `${SEVERITY_TAGS[it.severity] || it.severity}${it.score ? " " + it.score.toFixed(1) : ""}`) : null,
+    it.kev ? el("span", { class: "tag kev", title: "En el catálogo de CISA de vulnerabilidades explotadas" }, "Explotada") : null,
+    it.ransomware ? el("span", { class: "tag kev" }, "Ransomware") : null,
+  ];
+}
+
 function storyNode(it, { lead = false, compact = false, versions = true, hidden = false } = {}) {
   const src = sourceById(it.source);
   const isSaved = Boolean(saved[it.id]);
-  const hasImg = Boolean(it.image);
+  const hasImg = Boolean(it.image) && state.settings.images !== false;
   const tags = [
     src.type === "propaganda" ? el("span", { class: "tag propaganda" }, TYPE_TAGS.propaganda) : null,
     KIND_TAGS[it.kind] ? el("span", { class: "tag " + it.kind }, KIND_TAGS[it.kind]) : null,
+    ...cveTags(it),
+    followMatch(it, true) ? el("span", { class: "tag follow" }, "Sigues: " + followMatch(it, true)) : null,
   ].filter(Boolean);
 
   const img = hasImg
@@ -396,6 +537,9 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
       class: "btn ghost small", onclick: () => {
         if (muted.dismissed[it.id]) delete muted.dismissed[it.id];
         else muted.allow = [...muted.allow.slice(-300), it.id];
+        // Rescatar una noticia enseña al filtro que eso sí te interesa
+        liked = [...liked.filter((x) => x.id !== it.id), sample(it)].slice(-600);
+        store.set("liked", liked);
         saveMuted();
         render();
         toast("Volverá a aparecer en su sección");
@@ -404,7 +548,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
 
   const link = el("a", {
     href: it.link, target: "_blank", rel: "noopener noreferrer",
-    onclick: () => { markRead(it.id); link.closest(".story")?.classList.add("read"); },
+    onclick: () => { markRead(it); link.closest(".story")?.classList.add("read"); },
   },
     el("div", { class: "meta" },
       el("span", { class: "source", style: src.color ? `--c:${src.color}` : null }, src.name),
@@ -425,7 +569,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
           const vs = sourceById(v.source);
           return el("a", {
             href: v.link, target: "_blank", rel: "noopener noreferrer", title: v.title,
-            onclick: () => markRead(v.id),
+            onclick: () => markRead(v),
           }, leanBar(vs), vs.name);
         }))
     : null;
@@ -469,6 +613,7 @@ function parseRoute() {
     case "etiquetas": return { name: "labels" };
     case "ajustes": return { name: "settings" };
     case "ocultas": return { name: "hidden" };
+    case "yo": return { name: "me" };
     default: return { name: "home" };
   }
 }
@@ -485,36 +630,45 @@ window.addEventListener("hashchange", () => {
   window.scrollTo(0, 0);
 });
 
-const TABS = [
-  { id: "home", label: "Portada", hash: "#/", icon: ICONS.home },
-  { id: "politica", label: "Política", hash: "#/s/politica", icon: ICONS.politica },
-  { id: "tecnologia", label: "Tecnología", hash: "#/s/tecnologia", icon: ICONS.tecnologia },
-  { id: "videojuegos", label: "Juegos", hash: "#/s/videojuegos", icon: ICONS.videojuegos },
-  { id: "saved", label: "Guardadas", hash: "#/guardadas", icon: ICONS.guardadas },
-];
+const TAB_LABELS = {
+  actualidad: "Actualidad", politica: "Política", internacional: "Mundo", economia: "Economía", deportes: "Deportes",
+  tecnologia: "Tecnología", ia: "IA", ciberseguridad: "Ciber", brechas: "Brechas", vulnerabilidades: "CVE",
+  leaks: "Leaks", moviles: "Móviles", videojuegos: "Juegos",
+};
+
+function tabs() {
+  const cats = (state.settings.tabs || DEFAULT_SETTINGS.tabs).filter((c) => TAB_LABELS[c]).slice(0, 3);
+  return [
+    { id: "home", label: "Portada", hash: "#/", icon: ICONS.home },
+    ...cats.map((c) => ({ id: c, label: TAB_LABELS[c], hash: `#/s/${c}`, icon: ICONS[c] || ICONS.seccion })),
+    { id: "me", label: "Tú", hash: "#/yo", icon: ICONS.yo },
+  ];
+}
 
 function activeTab() {
   const r = state.route;
-  if (r.name === "home" || r.name === "saved") return r.name;
+  if (r.name === "home") return "home";
+  if (["me", "saved", "hidden", "settings"].includes(r.name)) return "me";
   if (r.name !== "section") return null;
-  if (r.cat === "politica" || r.cat === "videojuegos") return r.cat;
-  if (r.cat === "tecnologia" || catById(r.cat).parent === "tecnologia") return "tecnologia";
-  return null;
+  const ids = tabs().map((t) => t.id);
+  if (ids.includes(r.cat)) return r.cat;
+  const parent = catById(r.cat).parent;
+  return ids.includes(parent) ? parent : null;
 }
 
 function renderTabbar() {
   const active = activeTab();
   const n = Object.keys(saved).length;
-  els.tabbar.replaceChildren(...TABS.map((t) =>
+  els.tabbar.replaceChildren(...tabs().map((t) =>
     el("a", { href: t.hash, class: "tab", "aria-current": t.id === active ? "page" : null },
       svg(t.icon),
       el("span", {}, t.label),
-      t.id === "saved" && n ? el("span", { class: "badge" }, n > 99 ? "99+" : String(n)) : null)));
+      t.id === "me" && n ? el("span", { class: "badge" }, n > 99 ? "99+" : String(n)) : null)));
 }
 
 const NAV_GROUPS = [
   { title: "Noticias", items: ["home", "actualidad", "politica", "internacional", "economia", "deportes"] },
-  { title: "Tecnología", items: ["tecnologia", "ia", "ciberseguridad", "brechas", "leaks", "moviles", "videojuegos"] },
+  { title: "Tecnología", items: ["tecnologia", "ia", "ciberseguridad", "brechas", "vulnerabilidades", "leaks", "moviles", "videojuegos"] },
 ];
 
 function renderDrawer() {
@@ -534,6 +688,7 @@ function renderDrawer() {
 
   const mine = el("section", {},
     el("h3", {}, "Tu periódico"),
+    item("me", "Tu espacio", "#/yo", { icon: ICONS.yo }),
     item("saved", "Guardadas", "#/guardadas", { icon: ICONS.guardadas, count: Object.keys(saved).length }),
     el("button", { class: "drawer-item", onclick: openDaySheet },
       svg(ICONS.hemeroteca), el("span", {}, "Hemeroteca"), el("span", { class: "count" }, dayLabel(state.day || dayKey(new Date())))),
@@ -701,7 +856,12 @@ function pageHome() {
   const lead = take(general.filter((i) => i.image && !i.kind), 1);
   const latest = take(general.filter((i) => !i.kind), 4);
 
-  const BLOCKS = ["politica", "internacional", "economia", "tecnologia", "ciberseguridad", "videojuegos", "deportes"];
+  const mine = state.settings.forYou ? take(all.filter((i) => followMatch(i)), 4) : [];
+  const forYou = mine.length ? el("section", { class: "block for-you" },
+    el("a", { class: "block-head", href: "#/yo" }, el("h2", {}, "Para ti"), svg(ICONS.chevron)),
+    el("div", { class: "list" }, ...mine.map((it) => storyNode(it, { compact: true })))) : null;
+
+  const BLOCKS = (state.settings.homeBlocks || HOME_BLOCKS).filter((c) => catById(c).id);
   const blocks = BLOCKS.map((cat) => {
     const items = all.filter((i) => inCat(i, cat));
     const picks = take(mixSources(items, false), 3);
@@ -723,6 +883,7 @@ function pageHome() {
     el("div", { class: "list" },
       ...lead.map((it) => storyNode(it, { lead: true })),
       ...latest.map((it) => storyNode(it, { compact: true }))),
+    forYou,
     ...blocks,
     opinion.length ? el("section", { class: "block" },
       el("div", { class: "block-head" }, el("h2", {}, "Opinión")),
@@ -788,8 +949,104 @@ function pageSource() {
     src.lean ? el("span", { class: "intro-lean" }, leanBar(src), leanName(src.lean) +
       (src.lean_basis === "estimacion" ? " (estimación)" : " (según estudios)")) : null,
     TYPE_TAGS[src.type] ? el("span", { class: "tag " + src.type }, TYPE_TAGS[src.type]) : null,
-    src.lang && src.lang !== "es" ? el("span", { class: "lang" }, src.lang) : null);
+    src.lang && src.lang !== "es" ? el("span", { class: "lang" }, src.lang) : null,
+    src.country ? el("span", { class: "country" }, src.country) : null,
+    followButton(src));
   return listPage(src.name, sectionBase(), { intro });
+}
+
+function followButton(src) {
+  const on = profile.sources.includes(src.id);
+  return el("button", {
+    class: "btn small" + (on ? "" : " ghost"), "aria-pressed": String(on),
+    onclick: () => {
+      profile.sources = on ? profile.sources.filter((x) => x !== src.id) : [...profile.sources, src.id];
+      saveProfile();
+      toast(on ? `Ya no sigues ${src.name}` : `Sigues ${src.name}: sus noticias saldrán en «Para ti»`);
+      render();
+    },
+  }, svg(ICONS.estrella), on ? "Siguiendo" : "Seguir");
+}
+
+/* ---------- tu espacio ---------- */
+
+function greeting() {
+  const h = new Date().getHours();
+  const hi = h < 6 ? "Buenas noches" : h < 14 ? "Buenos días" : h < 21 ? "Buenas tardes" : "Buenas noches";
+  return profile.name ? `${hi}, ${profile.name}` : hi;
+}
+
+function topCounts(list, key, n = 5) {
+  const c = new Map();
+  for (const x of list) for (const k of [].concat(key(x))) if (k) c.set(k, (c.get(k) || 0) + 1);
+  return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
+function pageMe() {
+  const items = visibleItems().filter((i) => followMatch(i));
+  state.list = items;
+  state.lead = false;
+  const nSaved = Object.keys(saved).length;
+  const nHidden = Object.keys(muted.dismissed).length;
+  const unfollow = (label, run) => el("button", { class: "pill", onclick: () => { run(); saveProfile(); render(); },
+    "aria-label": `Dejar de seguir ${label}` }, label, svg(ICONS.close));
+  const input = el("input", { type: "text", class: "text-input", placeholder: "Ej.: Fortinet, Nintendo, Ayuso…",
+    "aria-label": "Tema que quieres seguir", maxlength: "40", enterkeyhint: "done" });
+  const addTerm = (e) => {
+    e.preventDefault();
+    const t = input.value.trim();
+    if (t.length < 2) return;
+    if (!profile.terms.some((x) => normalize(x) === normalize(t))) profile.terms = [...profile.terms, t];
+    saveProfile();
+    render();
+  };
+  const cats = topCounts(liked, (x) => (x.cats || []).filter((c) => !catById(c).parent || c === "ciberseguridad"));
+  const srcs = topCounts(liked, (x) => x.source);
+  const stat = (n, label, href) => el(href ? "a" : "div", { class: "stat", href }, el("strong", {}, String(n)), el("span", {}, label));
+
+  return [
+    el("div", { class: "section-head" },
+      el("h2", { class: "section-title" }, greeting()),
+      el("p", { class: "section-intro" }, "Tu espacio: lo que sigues, lo que guardas y cómo lees. Todo se queda en este móvil.")),
+    el("div", { class: "stats" },
+      stat(read.size, "leídas"),
+      stat(nSaved, "guardadas", "#/guardadas"),
+      stat(nHidden, "descartadas", "#/ocultas"),
+      stat(profile.terms.length + profile.sources.length, "siguiendo")),
+
+    el("section", { class: "block" },
+      el("div", { class: "block-head" }, el("h2", {}, "Temas que sigues")),
+      el("p", { class: "section-intro" }, "Personas, empresas, productos o palabras. Las noticias y CVE que los mencionen " +
+        "salen en «Para ti», arriba en la portada, y llevan la etiqueta «Sigues»."),
+      el("form", { class: "add-row", onsubmit: addTerm }, input, el("button", { class: "btn", type: "submit" }, "Seguir")),
+      profile.terms.length ? el("div", { class: "pills" }, ...profile.terms.map((t) =>
+        unfollow(t, () => { profile.terms = profile.terms.filter((x) => x !== t); }))) : null),
+
+    el("section", { class: "block" },
+      el("div", { class: "block-head" }, el("h2", {}, "Medios que sigues")),
+      profile.sources.length
+        ? el("div", { class: "pills" }, ...profile.sources.map((id) =>
+          unfollow(sourceById(id).name || id, () => { profile.sources = profile.sources.filter((x) => x !== id); })))
+        : el("p", { class: "section-intro" }, "Ninguno. Entra en un medio desde ", el("a", { href: "#/medios" }, "Medios"),
+          " y pulsa «Seguir».")),
+
+    cats.length || srcs.length ? el("section", { class: "block" },
+      el("div", { class: "block-head" }, el("h2", {}, "Lo que más lees")),
+      el("div", { class: "reading" },
+        el("ul", {}, ...cats.map(([c, n]) => el("li", {}, el("a", { href: `#/s/${c}` }, catName(c)), el("span", {}, String(n))))),
+        el("ul", {}, ...srcs.map(([id, n]) => el("li", {}, el("a", { href: `#/medio/${encodeURIComponent(id)}` }, sourceById(id).name || id), el("span", {}, String(n))))))) : null,
+
+    el("section", { class: "settings" },
+      el("a", { class: "setting link", href: "#/guardadas" }, el("span", {}, `Guardadas (${nSaved})`), svg(ICONS.chevron)),
+      el("a", { class: "setting link", href: "#/ocultas" }, el("span", {}, "Ocultas y filtro automático", el("small", {}, filterStatus())), svg(ICONS.chevron)),
+      el("a", { class: "setting link", href: "#/ajustes" }, el("span", {}, "Ajustes de la app"), svg(ICONS.chevron))),
+
+    el("div", { class: "block-head", style: "margin-top:8px" }, el("h2", {}, `Para ti · ${items.length}`)),
+    el("div", { class: "list", id: "list" }),
+    !items.length ? emptyNode("Nada todavía", profile.terms.length || profile.sources.length
+      ? "Hoy no hay noticias de lo que sigues."
+      : "Sigue un tema o un medio para ver aquí sus noticias.") : null,
+  ];
 }
 
 function pageSaved() {
@@ -823,9 +1080,11 @@ function pageSearch() {
 }
 
 const SOURCE_GROUPS = [
-  { title: "Periódicos y agencias", cats: ["actualidad", "politica", "internacional", "economia", "deportes"] },
+  { title: "Periódicos y agencias", cats: ["actualidad", "politica", "internacional", "economia", "deportes"], local: true },
+  { title: "Prensa de otros países", cats: ["actualidad", "politica", "internacional", "economia", "deportes"] },
   { title: "Tecnología", cats: ["tecnologia", "ia", "moviles"] },
   { title: "Ciberseguridad y data breaches", cats: ["ciberseguridad", "brechas", "leaks"] },
+  { title: "Vulnerabilidades (CVE)", cats: ["vulnerabilidades"] },
   { title: "Videojuegos", cats: ["videojuegos"] },
 ];
 
@@ -835,7 +1094,8 @@ function pageSources() {
   for (const it of state.edition?.items || []) counts.set(it.source, (counts.get(it.source) || 0) + 1);
   const placed = new Set();
   const groups = SOURCE_GROUPS.map((g) => {
-    const list = sources.filter((s) => !placed.has(s.id) && (s.category || []).some((c) => g.cats.includes(c)));
+    const list = sources.filter((s) => !placed.has(s.id) && !(g.local && s.country) &&
+      (s.category || []).some((c) => g.cats.includes(c)));
     list.forEach((s) => placed.add(s.id));
     list.sort((a, b) => ((leanPos(a.lean) + 1 || 9) - (leanPos(b.lean) + 1 || 9)) || a.name.localeCompare(b.name));
     if (!list.length) return null;
@@ -846,7 +1106,7 @@ function pageSources() {
         return el("li", {}, el("a", { href: `#/medio/${encodeURIComponent(s.id)}` },
           el("span", { class: "dot", style: `--c:${s.color || "var(--ink-3)"}` }),
           el("span", { class: "source-name" }, s.name,
-            el("small", {}, n ? `${n} noticias en esta edición` : "Sin noticias en esta edición",
+            el("small", {}, s.country ? s.country + " · " : "", n ? `${n} noticias en esta edición` : "Sin noticias en esta edición",
               s.ok === false ? " · no respondió en la última actualización" : "")),
           s.lang && s.lang !== "es" ? el("span", { class: "lang" }, s.lang) : null,
           s.lean ? leanBar(s) : TYPE_TAGS[s.type] ? el("span", { class: "tag " + s.type }, TYPE_TAGS[s.type]) : null,
@@ -903,6 +1163,30 @@ function pageLabels() {
   ];
 }
 
+const BACKUP_KEYS = ["settings", "profile", "saved", "muted", "liked", "read"];
+
+function exportBackup() {
+  const data = { app: "mi-periodico", version: 1, date: new Date().toISOString() };
+  for (const k of BACKUP_KEYS) data[k] = store.get(k, null);
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `mi-periodico-${dayKey(new Date())}.json` });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Copia descargada");
+}
+
+function importBackup(file) {
+  if (!file) return;
+  file.text().then((text) => {
+    const data = JSON.parse(text);
+    if (data.app !== "mi-periodico") throw new Error("no es una copia de esta app");
+    for (const k of BACKUP_KEYS) if (data[k] != null) store.set(k, data[k]);
+    toast("Copia restaurada");
+    setTimeout(() => location.reload(), 800);
+  }).catch((e) => toast("No se pudo leer la copia: " + e.message));
+}
+
 function pageSettings() {
   const s = state.settings;
   const setSetting = (key, value) => {
@@ -913,22 +1197,90 @@ function pageSettings() {
   };
   const toggle = (key, label, hint) => el("label", { class: "setting" },
     el("span", {}, label, hint ? el("small", {}, hint) : null),
-    el("input", { type: "checkbox", class: "switch", checked: s[key], onchange: (e) => setSetting(key, e.target.checked) }));
+    el("input", { type: "checkbox", class: "switch", checked: s[key] !== false, onchange: (e) => setSetting(key, e.target.checked) }));
+  const segmented = (key, label, options, hint) => el("div", { class: "setting column" },
+    el("span", {}, label, hint ? el("small", {}, hint) : null),
+    el("div", { class: "segmented", role: "group", "aria-label": label }, ...options.map(([v, text]) =>
+      el("button", { "aria-pressed": String(s[key] === v), onclick: () => setSetting(key, v) }, text))));
   const sizes = [[0.92, "Pequeña"], [1, "Normal"], [1.12, "Grande"], [1.25, "Muy grande"]];
   const updated = state.index ? new Date(state.index.updated) : null;
   const failed = (state.index?.sources || []).filter((x) => x.ok === false).map((x) => x.name);
 
+  // Portada: qué secciones y en qué orden
+  const blocks = s.homeBlocks || HOME_BLOCKS;
+  const allBlocks = [...blocks, ...HOME_BLOCKS.concat(Object.keys(TAB_LABELS)).filter((c, i, a) => a.indexOf(c) === i && !blocks.includes(c))];
+  const move = (c, d) => {
+    const list = [...blocks]; const i = list.indexOf(c); const j = i + d;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    setSetting("homeBlocks", list);
+  };
+  const blockRow = (c) => {
+    const on = blocks.includes(c);
+    return el("li", { class: "order-row" + (on ? "" : " off") },
+      el("label", {}, el("input", { type: "checkbox", checked: on,
+        onchange: (e) => setSetting("homeBlocks", e.target.checked ? [...blocks, c] : blocks.filter((x) => x !== c)) }),
+        el("span", {}, catName(c))),
+      on ? el("button", { class: "icon-btn small", "aria-label": `Subir ${catName(c)}`, onclick: () => move(c, -1) }, svg(ICONS.up)) : null,
+      on ? el("button", { class: "icon-btn small", "aria-label": `Bajar ${catName(c)}`, onclick: () => move(c, 1) }, svg(ICONS.down)) : null);
+  };
+
+  // Barra inferior: las tres secciones del medio
+  const tabSel = (n) => el("select", { class: "select", "aria-label": `Pestaña ${n + 2}`,
+    onchange: (e) => { const t = [...(s.tabs || DEFAULT_SETTINGS.tabs)]; t[n] = e.target.value; setSetting("tabs", t); } },
+    ...Object.entries(TAB_LABELS).map(([id, label]) =>
+      el("option", { value: id, selected: (s.tabs || DEFAULT_SETTINGS.tabs)[n] === id }, `${label}`)));
+
+  const nameInput = el("input", { type: "text", class: "text-input", value: profile.name, maxlength: "30",
+    placeholder: "Tu nombre (opcional)", "aria-label": "Tu nombre",
+    onchange: (e) => { profile.name = e.target.value.trim(); saveProfile(); toast("Guardado"); } });
+  const fileInput = el("input", { type: "file", accept: "application/json,.json", hidden: true,
+    onchange: (e) => importBackup(e.target.files[0]) });
+
   return [
     el("div", { class: "section-head" }, el("h2", { class: "section-title" }, "Ajustes")),
     el("section", { class: "settings" },
-      el("h3", {}, "Lectura"),
+      el("h3", {}, "Tu perfil"),
+      el("div", { class: "setting column" }, el("span", {}, "Cómo te saludamos en tu espacio"), nameInput),
+      el("a", { class: "setting link", href: "#/yo" }, el("span", {}, "Temas y medios que sigues",
+        el("small", {}, `${profile.terms.length} temas · ${profile.sources.length} medios`)), svg(ICONS.chevron)),
+
+      el("h3", {}, "Apariencia"),
+      segmented("theme", "Tema", [["auto", "Automático"], ["light", "Claro"], ["dark", "Oscuro"]]),
+      segmented("zoom", "Tamaño de la letra", sizes),
+      toggle("images", "Mostrar imágenes", "Desactívalo para gastar menos datos."),
+
+      el("h3", {}, "Portada"),
+      toggle("forYou", "Bloque «Para ti»", "Las noticias de los temas y medios que sigues, arriba del todo."),
       el("div", { class: "setting column" },
-        el("span", {}, "Tamaño de la letra"),
-        el("div", { class: "segmented", role: "group", "aria-label": "Tamaño de la letra" }, ...sizes.map(([v, label]) =>
-          el("button", { "aria-pressed": String(s.zoom === v), onclick: () => setSetting("zoom", v) }, label)))),
-      toggle("english", "Mostrar noticias en inglés", "BleepingComputer, The Hacker News, VGC y otras fuentes en inglés"),
+        el("span", {}, "Secciones de la portada", el("small", {}, "Marca las que quieres ver y ordénalas con las flechas.")),
+        el("ul", { class: "order-list" }, ...allBlocks.map(blockRow))),
+
+      el("h3", {}, "Barra inferior"),
+      el("div", { class: "setting column" },
+        el("span", {}, "Pestañas entre «Portada» y «Tú»"),
+        el("div", { class: "tab-selects" }, tabSel(0), tabSel(1), tabSel(2))),
+
+      el("h3", {}, "Contenido"),
+      toggle("english", "Mostrar noticias en inglés", "Fuentes técnicas, de ciberseguridad, CVE y prensa internacional en inglés."),
       toggle("hideAds", "Ocultar publicidad, ofertas y noticias poco relevantes",
         "Contenido patrocinado, chollos, guías de compra y loterías. Siguen disponibles en «Ocultas», en el menú."),
+      segmented("autoFilter", "Filtro automático", FILTER_LEVELS.map(([v, l]) => [v, l]), filterStatus()),
+
+      el("h3", {}, "Tus datos"),
+      el("div", { class: "setting column" },
+        el("span", {}, "Copia de seguridad",
+          el("small", {}, "Ajustes, lo que sigues, guardadas, descartadas y lo que ha aprendido el filtro. Úsala para pasarlo a otro móvil.")),
+        el("div", { class: "btn-row" },
+          el("button", { class: "btn", onclick: exportBackup }, "Exportar"),
+          el("button", { class: "btn ghost", onclick: () => fileInput.click() }, "Importar"), fileInput)),
+      el("div", { class: "setting column" },
+        el("span", {}, "Borrar todo", el("small", {}, "Deja la app como recién instalada en este móvil.")),
+        el("button", { class: "btn ghost danger", onclick: () => {
+          if (!confirm("¿Borrar ajustes, guardadas, lo que sigues y lo aprendido por el filtro?")) return;
+          for (const k of BACKUP_KEYS) { try { localStorage.removeItem(k); } catch { /* nada */ } }
+          location.reload();
+        } }, "Borrar mis datos")),
 
       el("h3", {}, "Actualización"),
       el("div", { class: "setting column" },
@@ -946,6 +1298,17 @@ function pageSettings() {
       el("a", { class: "setting link", href: "#/medios" }, el("span", {}, "Medios y fuentes"), svg(ICONS.chevron)),
       el("a", { class: "setting link", href: "#/etiquetas" }, el("span", {}, "Cómo leer las etiquetas"), svg(ICONS.chevron))),
   ];
+}
+
+function filterStatus() {
+  const n = Object.keys(muted.dismissed).length;
+  const p = liked.length + Object.keys(saved).length;
+  if (n < MIN_EXAMPLES || p < MIN_EXAMPLES) {
+    return `Aprende de lo que marcas con «No me interesa» (llevas ${n}) y de lo que abres o guardas (llevas ${p}). ` +
+      `Empieza a funcionar con ${MIN_EXAMPLES} de cada.`;
+  }
+  return `Entrenado con ${n} noticias que no te interesan y ${p} que sí. Lo que oculte aparece en «Ocultas», ` +
+    "y si rescatas alguna, aprende de ello.";
 }
 
 function pageHidden() {
@@ -970,6 +1333,12 @@ function pageHidden() {
         "Lo que la app no te muestra: publicidad y ofertas (si lo tienes activado en ",
         el("a", { href: "#/ajustes" }, "Ajustes"), ") y lo que marcaste con «No me interesa». Puedes recuperar cualquier cosa.")),
     el("section", { class: "block" },
+      el("div", { class: "block-head" }, el("h2", {}, "Filtro automático")),
+      el("p", { class: "section-intro" }, state.settings.autoFilter ? filterStatus() : "Desactivado en ",
+        state.settings.autoFilter ? null : el("a", { href: "#/ajustes" }, "Ajustes")),
+      junkSignals().length ? el("p", { class: "section-intro" }, "Lo que más asocia con lo que no te interesa: ",
+        el("strong", {}, junkSignals().join(", ")), ".") : null),
+    el("section", { class: "block" },
       el("div", { class: "block-head" }, el("h2", {}, "Lo que has silenciado")),
       learned ? el("div", { class: "pills" },
         ...muted.terms.map((t) => unmute(`Tema: ${termLabel(t)}`, () => { muted.terms = muted.terms.filter((x) => x !== t); })),
@@ -981,6 +1350,8 @@ function pageHidden() {
         onclick: () => {
           if (!confirm("¿Olvidar todo lo que has ocultado y silenciado?")) return;
           muted = { dismissed: {}, terms: [], sources: [], allow: [], labels: {} };
+          liked = [];
+          store.set("liked", liked);
           saveMuted(); render();
         },
       }, "Olvidar todo") : null),
@@ -991,7 +1362,7 @@ function pageHidden() {
   ];
 }
 
-const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas" };
+const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas", me: "Tu espacio" };
 
 function render() {
   const r = state.route;
@@ -1009,6 +1380,7 @@ function render() {
   else if (r.name === "labels") nodes = pageLabels();
   else if (r.name === "settings") nodes = pageSettings();
   else if (r.name === "hidden") nodes = pageHidden();
+  else if (r.name === "me") nodes = pageMe();
   else nodes = pageHome();
 
   els.appbarTitle.textContent = state.query ? "Buscar"
@@ -1056,6 +1428,7 @@ function toggleSave(it, btn) {
     toast("Guardada para leer luego");
   }
   store.set("saved", saved);
+  modelCache = null;
   const on = Boolean(saved[it.id]);
   btn.setAttribute("aria-pressed", String(on));
   btn.setAttribute("aria-label", on ? "Quitar de guardadas" : "Guardar noticia");
@@ -1099,9 +1472,16 @@ async function checkForUpdates(manual = false) {
 
 /* ---------- ajustes ---------- */
 
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 function applySettings() {
-  document.documentElement.style.setProperty("--zoom", String(state.settings.zoom));
+  const root = document.documentElement;
+  root.style.setProperty("--zoom", String(state.settings.zoom));
+  const theme = state.settings.theme === "auto" ? (darkQuery.matches ? "dark" : "light") : state.settings.theme;
+  root.dataset.theme = theme;
+  document.getElementById("theme-color")?.setAttribute("content", theme === "dark" ? "#151412" : "#f6f3ec");
+  root.classList.toggle("no-images", !state.settings.images);
 }
+darkQuery.addEventListener?.("change", () => { if (state.settings.theme === "auto") applySettings(); });
 
 /* ---------- instalación como app ---------- */
 

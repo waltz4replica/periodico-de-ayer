@@ -111,7 +111,7 @@
       "color": "#7a1e3a",
       "url": "https://e00-expansion.uecdn.es/rss/portada.xml", "site": "expansion.com" },
     { "id": "marca", "name": "Marca", "category": "deportes", "color": "#d6001c",
-      "url": "https://e00-marca.uecdn.es/rss/portada.xml" },
+      "url": "https://e00-marca.uecdn.es/rss/portada.xml", "site": "marca.com" },
 
     { "id": "elpaistec", "name": "El País Tecnología", "category": "tecnologia", "type": "diario", "lean": "centroizquierda", "lean_basis": "estimacion", 
       "color": "#1a1a1a", "max": 25,
@@ -136,7 +136,7 @@
     { "id": "krebs", "name": "Krebs on Security", "category": "ciberseguridad", "color": "#444444",
       "lang": "en", "max_age_hours": 168, "url": "https://krebsonsecurity.com/feed/" },
     { "id": "therecord", "name": "The Record", "category": "ciberseguridad", "color": "#5b2a86",
-      "lang": "en", "max": 25, "url": "https://therecord.media/feed", "site": "therecord.media" },
+      "lang": "en", "max": 25, "max_age_hours": 96, "url": "https://therecord.media/feed", "site": "therecord.media" },
 
     { "id": "databreaches", "name": "DataBreaches.net", "category": "brechas", "color": "#8e1b1b",
       "lang": "en", "max_age_hours": 72, "max": 30, "url": "https://databreaches.net/feed/", "site": "databreaches.net" },

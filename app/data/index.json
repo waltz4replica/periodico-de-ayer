@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-14T20:37:56+00:00",
+ "updated": "2026-12-14T21:10:10+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 36
+   "count": 38
   },
   {
    "id": "rtve",
@@ -266,7 +266,7 @@
    "type": "publico",
    "country": "Francia",
    "ok": true,
-   "count": 24
+   "count": 20
   },
   {
    "id": "dw",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 11
+   "count": 12
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 20
+   "count": 21
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 12
   },
   {
    "id": "lwn",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "thehackernews",
@@ -666,7 +666,7 @@
    "type": "publico",
    "country": "España",
    "ok": true,
-   "count": 8
+   "count": 20
   },
   {
    "id": "seguinfo",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "id": "talos",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-14",
-   "count": 1759
+   "count": 1869
   },
   {
    "date": "2026-12-13",

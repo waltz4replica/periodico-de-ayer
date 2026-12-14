@@ -59,7 +59,7 @@ const store = {
 const HOME_BLOCKS = ["politica", "internacional", "economia", "tecnologia", "ciberseguridad", "vulnerabilidades", "videojuegos", "deportes"];
 const DEFAULT_SETTINGS = {
   zoom: 1, english: true, hideAds: true, autoFilter: 0.85,
-  theme: "auto", images: true, forYou: true,
+  theme: "auto", images: true, forYou: true, pickSource: true,
   homeBlocks: HOME_BLOCKS, tabs: ["politica", "tecnologia", "videojuegos"],
 };
 
@@ -509,7 +509,7 @@ function versionsOf(it) {
  * cuántos medios la cubren. Las palabras se ponderan por rareza (IDF): «Gobierno» o «España» casi no
  * cuentan y «Delcy» o «FortiOS» mucho.
  */
-let storiesCache = { edition: null, list: [] };
+let storiesCache = { edition: null, list: [], byId: new Map() };
 function stories() {
   if (storiesCache.edition === state.edition) return storiesCache.list;
   const pool = (state.edition?.items || [])
@@ -547,11 +547,58 @@ function stories() {
 
   const groups = new Map();
   pool.forEach((x, i) => { const r = find(i); (groups.get(r) || groups.set(r, []).get(r)).push({ ...x, s: strength[i] }); });
-  const list = [...groups.values()]
+  const all = [...groups.values()]
     .map((g) => ({ members: g.sort((a, b) => b.s - a.s).map((x) => x.it) }))
-    .filter((g) => new Set(g.members.map((m) => m.source)).size >= 3);
-  storiesCache = { edition: state.edition, list };
+    .map((g) => ({ ...g, sources: new Set(g.members.map((m) => m.source)).size }));
+  // Para el menú de medios: cada noticia apunta a su historia si la cuenta más de un medio
+  const byId = new Map();
+  for (const g of all) if (g.sources >= 2) for (const m of g.members) byId.set(m.id, g.members);
+  const list = all.filter((g) => g.sources >= 3);
+  storiesCache = { edition: state.edition, list, byId };
   return list;
+}
+
+/**
+ * Los medios que cuentan la misma noticia, uno por medio y empezando por la propia: la historia
+ * agrupada de «Lo importante hoy» más las versiones de «Cómo lo cuentan otros».
+ */
+function coverageOf(it) {
+  stories();
+  const bySource = new Map([[it.source, it]]);
+  for (const m of [...(storiesCache.byId.get(it.id) || []), ...versionsOf(it)]) {
+    if (!bySource.has(m.source) && langOk(m) && !hiddenReason(m)) bySource.set(m.source, m);
+  }
+  return [...bySource.values()];
+}
+
+/** Hoja para elegir en qué medio leer una noticia y comparar cómo la titula cada uno. */
+function openCoverageSheet(it, cover, card) {
+  const [own, ...rest] = cover;
+  // Primero los medios con orientación conocida, de izquierda a derecha; luego el resto, lo más reciente antes
+  const lean = (m) => { const p = leanPos(sourceById(m.source).lean); return p < 0 ? 99 : p; };
+  rest.sort((a, b) => lean(a) - lean(b) || b.date.localeCompare(a.date));
+  const row = (m) => {
+    const src = sourceById(m.source);
+    return el("a", {
+      class: "cover-row" + (read.has(m.id) ? " read" : ""), href: m.link, target: "_blank", rel: "noopener noreferrer",
+      onclick: () => { markRead(m); markRead(it); card?.classList.add("read"); els.sheet.close(); },
+    },
+      el("div", { class: "meta" },
+        el("span", { class: "source", style: src.color ? `--c:${src.color}` : null }, src.name),
+        src.lang && src.lang !== "es" ? el("span", { class: "lang" }, src.lang) : null,
+        leanBar(src),
+        el("span", {}, "·"),
+        el("time", { datetime: m.date }, relTime(m.date)),
+        src.type === "propaganda" ? el("span", { class: "tag propaganda" }, TYPE_TAGS.propaganda) : null,
+        m === it ? el("span", { class: "cover-own" }, "El que has tocado") : null),
+      el("span", { class: "cover-title" }, m.title));
+  };
+  const leans = new Set(cover.map((m) => sourceById(m.source).lean).filter(Boolean));
+  openSheet(`La cuentan ${cover.length} medios`, [
+    el("p", { class: "sheet-note" }, "Elige en cuál quieres leerla. Cada uno la titula a su manera: compara antes de quedarte con una versión." +
+      (leans.size >= 2 ? " Las barras indican la orientación de cada medio." : "")),
+    el("div", { class: "cover-list" }, row(own), ...rest.map(row)),
+  ]);
 }
 
 const editionEnd = () => {
@@ -583,7 +630,7 @@ function topStories(limit = 30) {
 }
 
 function storyGroupNode(g, { lead = false } = {}) {
-  const node = storyNode(g.rep, { lead, compact: !lead, versions: false });
+  const node = storyNode(g.rep, { lead, compact: !lead, versions: false, coverTag: false });
   node.append(el("div", { class: "coverage" },
     el("span", { class: "coverage-n" }, `${g.n} medios`),
     ...g.others.slice(0, 6).map((m) => el("a", { class: "coverage-src", href: m.link, target: "_blank", rel: "noopener",
@@ -619,8 +666,9 @@ function cveTags(it) {
   ];
 }
 
-function storyNode(it, { lead = false, compact = false, versions = true, hidden = false } = {}) {
+function storyNode(it, { lead = false, compact = false, versions = true, hidden = false, coverTag = true } = {}) {
   const src = sourceById(it.source);
+  const cover = state.settings.pickSource !== false ? coverageOf(it) : [];
   const isSaved = Boolean(saved[it.id]);
   const hasImg = Boolean(it.image) && state.settings.images !== false;
   const tags = [
@@ -628,6 +676,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
     KIND_TAGS[it.kind] ? el("span", { class: "tag " + it.kind }, KIND_TAGS[it.kind]) : null,
     ...cveTags(it),
     followMatch(it, true) ? el("span", { class: "tag follow" }, "Sigues: " + followMatch(it, true)) : null,
+    cover.length > 1 && coverTag ? el("span", { class: "tag multi", title: "Varios medios cuentan esta noticia" }, `${cover.length} medios`) : null,
   ].filter(Boolean);
 
   const img = hasImg
@@ -672,7 +721,11 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
 
   const link = el("a", {
     href: it.link, target: "_blank", rel: "noopener noreferrer",
-    onclick: () => { markRead(it); link.closest(".story")?.classList.add("read"); },
+    onclick: (e) => {
+      // Si la cuentan varios medios, eliges en cuál leerla (una pulsación larga sigue abriendo el enlace)
+      if (cover.length > 1) { e.preventDefault(); openCoverageSheet(it, cover, link.closest(".story")); return; }
+      markRead(it); link.closest(".story")?.classList.add("read");
+    },
   },
     el("div", { class: "meta" },
       isNew(it) ? el("span", { class: "new-dot", title: "Nueva desde tu última visita" }) : null,
@@ -1448,6 +1501,8 @@ function pageSettings() {
         el("div", { class: "tab-selects" }, tabSel(0), tabSel(1), tabSel(2))),
 
       el("h3", {}, "Contenido"),
+      toggle("pickSource", "Elegir medio al abrir una noticia",
+        "Si varios medios cuentan la misma noticia, al tocar el titular eliges en cuál leerla. Desactívalo para abrirla directamente."),
       toggle("english", "Mostrar noticias en inglés", "Fuentes técnicas, de ciberseguridad, CVE y prensa internacional en inglés."),
       toggle("hideAds", "Ocultar publicidad, ofertas y noticias poco relevantes",
         "Contenido patrocinado, chollos, guías de compra y loterías. Siguen disponibles en «Ocultas», en el menú."),

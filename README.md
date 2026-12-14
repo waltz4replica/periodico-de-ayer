@@ -37,6 +37,9 @@ aplicaciones y sin servidor propio.
   noticia oculta también le enseña.
 - **Lo importante hoy**: arriba en la portada y en su propia página, las historias que cuentan más medios a
   la vez (agrupando titulares parecidos), con cuántos medios las cubren y enlaces a cada versión.
+- **Elegir medio**: si varios medios cuentan la misma noticia, la tarjeta lo indica («3 medios») y al tocar
+  el titular se abre un menú con todos ellos, cada uno con su titular, su orientación y la hora, para
+  leerla en el que prefieras o contrastar versiones. Se puede desactivar en **Ajustes → Contenido**.
 - **Novedades**: la portada avisa de cuántas noticias han llegado desde tu última visita y las marca con
   un punto rojo; todas juntas en «Nuevas».
 - **Compartir** cualquier noticia con el menú del móvil (WhatsApp, Telegram…).

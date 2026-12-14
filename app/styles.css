@@ -454,18 +454,23 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .story.read h2 { color: var(--ink-3); }
 
 .save { position: absolute; top: 6px; right: -8px; }
-.save svg, .dismiss svg { width: 19px; height: 19px; }
-.dismiss { position: absolute; top: 6px; right: 26px; color: var(--ink-3); }
-.story .meta { padding-right: 70px; }
-.story.lead .dismiss {
+.save svg, .dismiss svg, .share svg { width: 19px; height: 19px; }
+.dismiss { position: absolute; top: 6px; right: 60px; color: var(--ink-3); }
+.share { position: absolute; top: 6px; right: 26px; color: var(--ink-3); }
+.story .meta { padding-right: 104px; }
+.story.lead .dismiss, .story.lead .share {
   top: 24px;
-  right: 54px;
+  right: 98px;
   background: rgb(0 0 0 / 0.45);
   color: #fff;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
-@media (min-width: 720px) { .story.lead .dismiss { right: auto; left: calc(56.52% - 104px); } }
+.story.lead .share { right: 54px; }
+@media (min-width: 720px) {
+  .story.lead .dismiss { right: auto; left: calc(56.52% - 148px); }
+  .story.lead .share { right: auto; left: calc(56.52% - 104px); }
+}
 
 .hidden-reason {
   display: flex;
@@ -1025,3 +1030,68 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   text-decoration: none;
 }
 .coverage-more { color: var(--ink-3); }
+
+/* ---------- novedades ---------- */
+
+.new-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.news-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  text-decoration: none;
+  font-size: 14px;
+}
+.news-banner > span:nth-child(2) { flex: 1; }
+.news-banner svg { width: 18px; height: 18px; color: var(--ink-3); }
+
+/* ---------- deslizar para actualizar ---------- */
+
+.ptr {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 50%;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  color: var(--ink-3);
+  transform: translate(-50%, -60px);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.ptr.on, .ptr.spin { opacity: 1; }
+.ptr.ready { color: var(--accent); }
+.ptr.spin { transform: translate(-50%, 40px); }
+.ptr.spin svg { animation: ptr-spin 0.8s linear infinite; }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+
+/* Destacada sin foto: los botones van en la línea del medio, como en el resto, sin tapar el titular */
+.story.lead.no-img .dismiss,
+.story.lead.no-img .share,
+.story.lead.no-img .save {
+  top: 6px;
+  left: auto;
+  background: none;
+  color: var(--ink-3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.story.lead.no-img .save { right: -8px; color: inherit; }
+.story.lead.no-img .share { right: 26px; }
+.story.lead.no-img .dismiss { right: 60px; }

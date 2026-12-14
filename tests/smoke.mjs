@@ -107,7 +107,63 @@ try {
   check(backup.app === "mi-periodico" && backup.profile?.terms?.includes("España"), "la copia de seguridad incluye lo que sigues");
   await page.screenshot({ path: join(OUT, "ajustes.png") });
 
-  // 5. Recargar con todo lo guardado sigue funcionando (datos viejos o raros en el móvil)
+  // 5. Compartir: usa el menú del sistema (aquí simulado)
+  await visit("", 800);
+  await page.evaluate(() => { window.__shared = null; navigator.share = async (d) => { window.__shared = d; }; });
+  await page.locator(".story .share").first().click();
+  await page.waitForTimeout(200);
+  const shared = await page.evaluate(() => window.__shared);
+  check(Boolean(shared?.url?.startsWith("http") && shared.title), "compartir pasa el titular y el enlace");
+
+  // 6. Novedades: si la última visita conocía solo parte de las noticias, el resto salen como nuevas
+  // La «visita anterior» fue justo cuando llegó la noticia más reciente y no conocía las 20 últimas.
+  // Se escribe antes de que arranque la app (una sola vez), porque la app guarda la visita al salir.
+  const today = JSON.parse(readFileSync(join(APP, "data", `${index.days[0].date}.json`), "utf8")).items
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const fake = JSON.stringify({ at: Date.parse(today[0].date), ids: today.slice(20).map((i) => i.id) });
+  await page.addInitScript((v) => {
+    if (sessionStorage.getItem("fakeVisit")) return;
+    sessionStorage.setItem("fakeVisit", "1");
+    localStorage.setItem("lastVisit", v);
+  }, fake);
+  await page.reload();
+  await page.waitForTimeout(1200);
+  const banner = page.locator(".news-banner");
+  check(await banner.count() === 1, `la portada avisa de las noticias nuevas (${await banner.innerText().catch(() => "")})`);
+  check(await count(".story .new-dot") > 0, "las noticias nuevas llevan su marca");
+  await banner.click();
+  await page.waitForTimeout(500);
+  check(await count(".story") > 0, "la página de nuevas muestra noticias");
+
+  // 7. Buscar en días anteriores
+  await visit("", 800);
+  await page.click("#btn-search");
+  await page.fill("#search-input", "gobierno");
+  await page.waitForTimeout(600);
+  const todayCount = await count(".story");
+  const older = page.locator("button", { hasText: "días anteriores" });
+  if (index.days.length > 1) {
+    await older.click();
+    await page.waitForTimeout(2500);
+    const txt = await page.locator(".section-head").innerText();
+    check(/días anteriores/.test(txt) && (await page.evaluate(() => state.list.length)) >= todayCount,
+      "buscar también en días anteriores");
+  }
+  await page.click("#search-close");
+
+  // 8. Deslizar hacia abajo para actualizar (en la app instalada)
+  await visit("", 800);
+  await page.evaluate(() => { setupPullToRefresh(); window.__refreshed = 0; const r = loadIndex; loadIndex = async () => { window.__refreshed++; return r(); }; });
+  await page.evaluate(() => {
+    const t = (y) => [new Touch({ identifier: 1, target: document.body, clientX: 200, clientY: y })];
+    window.dispatchEvent(new TouchEvent("touchstart", { touches: t(100) }));
+    window.dispatchEvent(new TouchEvent("touchmove", { touches: t(260) }));
+    window.dispatchEvent(new TouchEvent("touchend", { touches: [] }));
+  });
+  await page.waitForTimeout(1200);
+  check(await page.evaluate(() => window.__refreshed) === 1, "deslizar hacia abajo comprueba si hay noticias nuevas");
+
+  // 9. Recargar con todo lo guardado sigue funcionando (datos viejos o raros en el móvil)
   await visit("", 1000);
   check(await count(".story") >= 10, "la portada sigue funcionando tras recargar con datos guardados");
 } catch (e) {

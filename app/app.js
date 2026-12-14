@@ -108,6 +108,20 @@ function saveMuted() {
 }
 let read = new Set(store.get("read", []));  // ids leídas
 
+/* Novedades: las noticias que no estaban la última vez que abriste la app */
+const lastVisit = store.get("lastVisit", null);        // { at, ids }
+const knownIds = new Set(lastVisit?.ids || []);
+const isNew = (it) => Boolean(lastVisit) && !knownIds.has(it.id) && !read.has(it.id) &&
+  state.day === state.index?.days[0]?.date && new Date(it.date) > lastVisit.at - 3 * 3.6e6;
+function rememberVisit() {
+  const today = state.index?.days[0]?.date;
+  if (!state.edition || state.day !== today) return;
+  const ids = [...knownIds, ...state.edition.items.map((i) => i.id)];
+  store.set("lastVisit", { at: Date.now(), ids: [...new Set(ids)].slice(-4000) });
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") rememberVisit(); });
+window.addEventListener("pagehide", rememberVisit);
+
 /* Noticias que abres: el filtro automático las usa como ejemplos de lo que sí te interesa */
 let liked = store.get("liked", []);
 
@@ -260,6 +274,7 @@ const ICONS = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   up: '<path d="m6 15 6-6 6 6"/>',
+  compartir: '<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/>',
   yo: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
@@ -635,6 +650,11 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
     onclick: (e) => { e.preventDefault(); openDismissSheet(it, e.currentTarget.closest(".story")); },
   }, svg(ICONS.ocultas));
 
+  const shareBtn = el("button", {
+    class: "icon-btn small share", "aria-label": "Compartir noticia",
+    onclick: (e) => { e.preventDefault(); shareStory(it); },
+  }, svg(ICONS.compartir));
+
   const reasonRow = hidden ? el("div", { class: "hidden-reason" },
     el("span", {}, hiddenReason(it)),
     el("button", {
@@ -655,6 +675,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
     onclick: () => { markRead(it); link.closest(".story")?.classList.add("read"); },
   },
     el("div", { class: "meta" },
+      isNew(it) ? el("span", { class: "new-dot", title: "Nueva desde tu última visita" }) : null,
       el("span", { class: "source", style: src.color ? `--c:${src.color}` : null }, src.name),
       src.lang && src.lang !== "es" ? el("span", { class: "lang", title: "Noticia en inglés" }, src.lang) : null,
       leanBar(src),
@@ -681,7 +702,21 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
   return el("article", {
     class: ["story", lead && "lead", compact && "compact", !hasImg && "no-img", read.has(it.id) && "read"]
       .filter(Boolean).join(" "),
-  }, link, others, reasonRow, dismissBtn, saveBtn);
+  }, link, others, reasonRow, dismissBtn, shareBtn, saveBtn);
+}
+
+async function shareStory(it) {
+  const data = { title: it.title, text: `${it.title} (${sourceById(it.source).name || ""})`, url: it.link };
+  if (navigator.share) {
+    try { await navigator.share(data); } catch { /* cancelado */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${data.text}\n${it.link}`);
+    toast("Enlace copiado");
+  } catch {
+    toast("No se pudo compartir");
+  }
 }
 
 /** Alterna medios para que ninguno acapare la lista; la primera con foto va de destacada. */
@@ -719,6 +754,7 @@ function parseRoute() {
     case "ocultas": return { name: "hidden" };
     case "yo": return { name: "me" };
     case "importante": return { name: "important" };
+    case "nuevas": return { name: "fresh" };
     default: return { name: "home" };
   }
 }
@@ -996,9 +1032,15 @@ function pageHome() {
 
   if (!all.length) return [editionBar(), emptyNode("Edición vacía", "No hay noticias para este día.")];
 
+  const fresh = all.filter(isNew);
   return [
     el("div", { class: "masthead" },
       el("p", { class: "masthead-title" }, "Mi Periódico"), editionBar()),
+    fresh.length ? el("a", { class: "news-banner", href: "#/nuevas" },
+      el("span", { class: "new-dot" }),
+      el("span", {}, el("strong", {}, `${fresh.length} ${fresh.length === 1 ? "noticia nueva" : "noticias nuevas"}`),
+        ` desde tu última visita (${relTime(new Date(lastVisit.at).toISOString()).toLowerCase()})`),
+      svg(ICONS.chevron)) : null,
     important,
     lead.length || latest.length ? el("div", { class: "list" },
       ...lead.map((it) => storyNode(it, { lead: true })),
@@ -1180,22 +1222,46 @@ function pageSaved() {
   ];
 }
 
+/* Hemeroteca para el buscador: los días anteriores se descargan solo si los pides */
+const ARCHIVE_DAYS = 7;
+const archive = { days: new Map(), loading: false };
+async function loadArchive() {
+  if (archive.loading) return;
+  archive.loading = true;
+  render();
+  const keys = (state.index?.days || []).map((d) => d.date).filter((d) => d !== state.day).slice(0, ARCHIVE_DAYS);
+  await Promise.all(keys.filter((k) => !archive.days.has(k)).map((k) =>
+    getJSON(`data/${k}.json`).then((e) => archive.days.set(k, e.items || [])).catch(() => archive.days.set(k, []))));
+  archive.loading = false;
+  render();
+}
+
 function pageSearch() {
   const words = normalize(state.query).split(/\s+/).filter(Boolean);
-  const items = visibleItems().filter((i) => {
-    const hay = normalize(`${i.title} ${i.summary} ${sourceById(i.source).name}`);
-    return words.every((w) => hay.includes(w));
-  });
-  state.list = items;
+  const match = (i) => words.every((w) => normalize(`${i.title} ${i.summary} ${sourceById(i.source).name}`).includes(w));
+  const items = visibleItems().filter(match);
+  const seen = new Set(items.map((i) => i.id));
+  const older = [];
+  for (const list of archive.days.values()) {
+    for (const i of list) if (!seen.has(i.id) && langOk(i) && !hiddenReason(i) && match(i)) { seen.add(i.id); older.push(i); }
+  }
+  older.sort((a, b) => b.date.localeCompare(a.date));
+  state.list = [...items, ...older];
   state.lead = false;
+  const more = archive.days.size
+    ? el("p", { class: "section-intro" }, `Y ${older.length} en los ${archive.days.size} días anteriores.`)
+    : el("button", { class: "btn ghost", onclick: loadArchive, disabled: archive.loading },
+      archive.loading ? "Buscando…" : `Buscar también en los ${ARCHIVE_DAYS} días anteriores`);
   return [
     el("div", { class: "section-head" },
       el("h2", { class: "section-title" }, "Buscar"),
-      el("p", { class: "section-intro" }, items.length
-        ? `${items.length} noticias con «${state.query}» en la edición de ${dayLabel(state.day).toLowerCase()}`
-        : "")),
+      el("p", { class: "section-intro" },
+        `${items.length} noticias con «${state.query}» en la edición de ${dayLabel(state.day).toLowerCase()}.`),
+      more),
     el("div", { class: "list", id: "list" }),
-    !items.length ? emptyNode("Sin resultados", `No hay noticias con «${state.query}» en esta edición.`) : null,
+    !state.list.length ? emptyNode("Sin resultados", archive.days.size
+      ? `No hay noticias con «${state.query}» en estos días.`
+      : `No hay noticias con «${state.query}» en esta edición.`) : null,
   ];
 }
 
@@ -1409,7 +1475,7 @@ function pageSettings() {
           : "Sin datos todavía",
           el("small", {}, "Las noticias se descargan solas tres veces al día (hacia las 7:00, 14:00 y 21:00)."),
           failed.length ? el("small", {}, `No respondieron en la última actualización: ${failed.join(", ")}.`) : null),
-        el("button", { class: "btn", onclick: () => checkForUpdates(true) }, svg(ICONS.refresh), "Comprobar ahora")),
+        el("button", { class: "btn", onclick: refresh }, svg(ICONS.refresh), "Comprobar ahora")),
 
       el("h3", {}, "Sobre la app"),
       el("div", { class: "setting column" },
@@ -1482,7 +1548,7 @@ function pageHidden() {
   ];
 }
 
-const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas", me: "Tu espacio", important: "Lo importante" };
+const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas", me: "Tu espacio", important: "Lo importante", fresh: "Nuevas" };
 
 function render() {
   const r = state.route;
@@ -1502,6 +1568,9 @@ function render() {
   else if (r.name === "hidden") nodes = pageHidden();
   else if (r.name === "me") nodes = pageMe();
   else if (r.name === "important") nodes = pageImportant();
+  else if (r.name === "fresh") nodes = listPage("Nuevas desde tu última visita", visibleItems().filter(isNew), {
+    intro: el("p", { class: "section-intro" }, "Las noticias que han llegado desde la última vez que abriste la app y aún no has leído."),
+  });
   else nodes = pageHome();
 
   els.appbarTitle.textContent = state.query ? "Buscar"
@@ -1589,6 +1658,56 @@ async function checkForUpdates(manual = false) {
   } else if (manual) {
     toast("Ya estás al día");
   }
+}
+
+/** Descarga lo último y, si hay edición nueva, la abre directamente. */
+async function refresh() {
+  const before = state.index?.updated;
+  try {
+    await loadIndex();
+  } catch {
+    toast("Sin conexión. Mostrando la última edición guardada.");
+    return;
+  }
+  const newest = state.index.days[0]?.date;
+  if (newest && (state.index.updated !== before || state.day !== newest)) {
+    rememberVisit();
+    await loadDay(newest);
+    toast("Noticias actualizadas");
+  } else {
+    toast("Ya estás al día");
+  }
+}
+
+/* En la app instalada no existe el «deslizar para recargar» del navegador: lo ponemos nosotros */
+function setupPullToRefresh() {
+  const bar = el("div", { class: "ptr", "aria-hidden": "true" }, svg(ICONS.refresh));
+  document.body.append(bar);
+  let y0 = null, dy = 0;
+  const THRESHOLD = 80;
+  window.addEventListener("touchstart", (e) => {
+    y0 = window.scrollY <= 0 && !document.querySelector("dialog[open]") ? e.touches[0].clientY : null;
+    dy = 0;
+  }, { passive: true });
+  window.addEventListener("touchmove", (e) => {
+    if (y0 == null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    bar.style.transform = `translate(-50%, ${Math.min(dy, 120) * 0.6}px) rotate(${dy * 2}deg)`;
+    bar.classList.toggle("ready", dy > THRESHOLD);
+    bar.classList.toggle("on", dy > 10);
+  }, { passive: true });
+  window.addEventListener("touchend", async () => {
+    if (y0 == null) return;
+    const go = dy > THRESHOLD;
+    y0 = null;
+    bar.style.transform = "";
+    bar.classList.remove("ready", "on");
+    if (go) {
+      bar.classList.add("spin");
+      await refresh();
+      bar.classList.remove("spin");
+    }
+  });
 }
 
 /* ---------- ajustes ---------- */
@@ -1684,6 +1803,7 @@ async function start() {
   renderTabbar();
   renderSkeleton();
   setupInstall();
+  if (standalone) setupPullToRefresh();
   try {
     await loadIndex();
   } catch {

@@ -37,6 +37,11 @@ aplicaciones y sin servidor propio.
   noticia oculta también le enseña.
 - **Lo importante hoy**: arriba en la portada y en su propia página, las historias que cuentan más medios a
   la vez (agrupando titulares parecidos), con cuántos medios las cubren y enlaces a cada versión.
+- **Novedades**: la portada avisa de cuántas noticias han llegado desde tu última visita y las marca con
+  un punto rojo; todas juntas en «Nuevas».
+- **Compartir** cualquier noticia con el menú del móvil (WhatsApp, Telegram…).
+- **Buscar en días anteriores**: el buscador puede mirar también en la última semana de la hemeroteca.
+- **Deslizar hacia abajo para actualizar** en la app instalada.
 - **Tu espacio** (pestaña «Tú»): saludo, tus números (leídas, guardadas, descartadas), **temas que sigues**
   (personas, empresas, productos…; sirve también para vigilar CVE de lo que usas), **medios que sigues**,
   lo que más lees y la lista **Para ti**, que además sale arriba en la portada.
@@ -137,7 +142,7 @@ En cada pull request se ejecutan dos pruebas en GitHub Actions:
 
 - **Probar fuentes** (`probar-fuentes.yml`): descarga todas las fuentes y resume cuáles responden.
 - **Probar app** (`probar-app.yml`): abre la app en Chromium con los datos del repositorio, recorre todas
-  las páginas y prueba guardar, «No me interesa», buscar, seguir temas, el tema oscuro y la copia de
-  seguridad. También comprueba que `index.html` y `sw.js` piden la misma versión de los archivos.
+  las páginas y prueba guardar, «No me interesa», buscar (también en días anteriores), seguir temas, el tema
+  oscuro, la copia de seguridad, compartir, las novedades y deslizar para actualizar. También comprueba que `index.html` y `sw.js` piden la misma versión de los archivos.
 
 Para ejecutar la de la app en tu ordenador: `cd tests && npm install && npx playwright install chromium && npm test`.

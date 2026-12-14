@@ -41,7 +41,7 @@ page.on("console", (m) => {
   if (m.type() === "error" && !/Failed to load resource|ERR_FAILED|net::/.test(m.text())) errors.push(`${page.url()}: ${m.text()}`);
 });
 // Nada de internet: las imágenes y enlaces de los periódicos no hacen falta para probar la app
-await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
+await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());
 
 const visit = async (hash, wait = 600) => {
   await page.goto(URL + hash);
@@ -114,6 +114,22 @@ try {
   await page.waitForTimeout(200);
   const shared = await page.evaluate(() => window.__shared);
   check(Boolean(shared?.url?.startsWith("http") && shared.title), "compartir pasa el titular y el enlace");
+
+  // 5b. Varios medios con la misma noticia: tocar el titular abre el menú para elegir medio
+  await visit("", 800);
+  const multi = page.locator(".story:has(.tags .multi)").first();
+  check(await multi.count() === 1, "las noticias que cuentan varios medios lo indican");
+  const n = parseInt(await multi.locator(".multi").innerText(), 10);
+  await multi.locator(":scope > a").click();
+  await page.waitForTimeout(300);
+  const rows = await count("#sheet[open] .cover-row");
+  check(rows === n && rows >= 2, `tocar el titular abre el menú con los ${n} medios (${rows})`);
+  await page.screenshot({ path: join(OUT, "medios.png") });
+  const [popup] = await Promise.all([ctx.waitForEvent("page"), page.locator("#sheet .cover-row").nth(1).click()]);
+  await popup.close();
+  await page.waitForTimeout(200);
+  check(!(await page.locator("#sheet").evaluate((d) => d.open)), "elegir un medio abre su noticia y cierra el menú");
+  check(await multi.evaluate((n) => n.classList.contains("read")), "la noticia queda marcada como leída");
 
   // 6. Novedades: si la última visita conocía solo parte de las noticias, el resto salen como nuevas
   // La «visita anterior» fue justo cuando llegó la noticia más reciente y no conocía las 20 últimas.

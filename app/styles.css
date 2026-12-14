@@ -1095,3 +1095,63 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .story.lead.no-img .save { right: -8px; color: inherit; }
 .story.lead.no-img .share { right: 26px; }
 .story.lead.no-img .dismiss { right: 60px; }
+
+/* ---------- Menú «¿En qué medio la lees?» ---------- */
+
+.tag.multi { background: var(--chip); color: var(--ink-2); }
+.story .meta time { white-space: nowrap; }
+
+.cover-list { display: flex; flex-direction: column; margin: 8px 0 4px; }
+
+.cover-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 28px 12px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+}
+
+.cover-row:last-child { border-bottom: 0; }
+.cover-row::after {
+  content: "›";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: var(--ink-3);
+}
+.cover-row:active { background: var(--chip); }
+
+.cover-row .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.cover-row .source {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c, var(--accent));
+}
+
+[data-theme="dark"] .cover-row .source { color: var(--ink-2); }
+
+.cover-own {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.cover-title { font: 600 16px/1.3 var(--serif); }
+.cover-row.read .cover-title { color: var(--ink-3); }

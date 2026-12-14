@@ -56,7 +56,7 @@ const store = {
   },
 };
 
-const DEFAULT_SETTINGS = { zoom: 1, english: true, hideAds: true };
+const DEFAULT_SETTINGS = { zoom: 1, english: true, hideAds: true, autoFilter: 0.85 };
 
 const state = {
   index: null,
@@ -79,14 +79,97 @@ let muted = { dismissed: {}, terms: [], sources: [], allow: [], labels: {}, ...s
 const termLabel = (t) => muted.labels?.[t] || t;
 function saveMuted() {
   store.set("muted", muted);
+  modelCache = null;
   reasonCache = { edition: null, map: new Map() };
 }
 let read = new Set(store.get("read", []));  // ids leídas
 
-function markRead(id) {
-  if (read.has(id)) return;
-  read.add(id);
+/* Noticias que abres: el filtro automático las usa como ejemplos de lo que sí te interesa */
+let liked = store.get("liked", []);
+
+const sample = (it) => ({ id: it.id, title: it.title, summary: (it.summary || "").slice(0, 200),
+  source: it.source, cats: catsOf(it), kind: it.kind || "" });
+
+function markRead(it) {
+  if (read.has(it.id)) return;
+  read.add(it.id);
   store.set("read", [...read].slice(-1500));
+  liked = [...liked.filter((x) => x.id !== it.id), sample(it)].slice(-600);
+  store.set("liked", liked);
+  modelCache = null; // se reentrena en el próximo pintado (no oculta nada de la página que estás leyendo)
+}
+
+/* ---------- filtro automático (Naive Bayes entrenado en el propio móvil) ----------
+   Ejemplos negativos: lo que marcas como «No me interesa».
+   Ejemplos positivos: lo que abres, guardas o rescatas de «Ocultas».
+   Para cada noticia calcula la probabilidad de que no te interese. */
+
+const MIN_EXAMPLES = 5;
+const FILTER_LEVELS = [[0, "Desactivado"], [0.92, "Suave"], [0.85, "Normal"], [0.75, "Estricto"]];
+
+function features(it) {
+  const f = new Set();
+  for (const w of tokens(it.title)) f.add("w:" + w);
+  for (const w of tokens(it.summary || "")) f.add("w:" + w);
+  f.add("s:" + it.source);
+  for (const c of it.cats || catsOf(it)) f.add("c:" + c);
+  if (it.kind) f.add("k:" + it.kind);
+  return f;
+}
+
+let modelCache = null;
+function model() {
+  if (modelCache !== null) return modelCache || null;
+  const neg = Object.values(muted.dismissed);
+  const pos = [...liked, ...Object.values(saved)];
+  if (neg.length < MIN_EXAMPLES || pos.length < MIN_EXAMPLES) { modelCache = false; return null; }
+  const count = (list) => {
+    const m = new Map();
+    for (const it of list) for (const f of features(it)) m.set(f, (m.get(f) || 0) + 1);
+    return m;
+  };
+  const cn = count(neg), cp = count(pos);
+  modelCache = { cn, cp, nn: neg.length, np: pos.length };
+  return modelCache;
+}
+
+/** Probabilidad (0-1) de que la noticia no te interese; null si el filtro aún no tiene ejemplos. */
+function junkProb(it) {
+  const m = model();
+  if (!m) return null;
+  // Bernoulli simplificado: solo las características presentes, con suavizado de Laplace
+  let logit = Math.log(m.nn / m.np);
+  for (const f of features(it)) {
+    const seenN = m.cn.get(f) || 0, seenP = m.cp.get(f) || 0;
+    // Solo cuenta lo visto al menos dos veces: lo nunca visto empujaría hacia la clase pequeña,
+    // y lo visto una vez es casi siempre casualidad
+    if (seenN + seenP < 2) continue;
+    const pn = ((m.cn.get(f) || 0) + 1) / (m.nn + 2);
+    const pp = ((m.cp.get(f) || 0) + 1) / (m.np + 2);
+    // Las secciones y tipos son muy amplios: pesan menos que las palabras y el medio
+    logit += Math.log(pn / pp) * (f[0] === "c" || f[0] === "k" ? 0.75 : 1);
+  }
+  return 1 / (1 + Math.exp(-logit));
+}
+
+/** Rasgos que el filtro más asocia con lo que no te interesa, para enseñarlos. */
+function junkSignals(limit = 10) {
+  const m = model();
+  if (!m) return [];
+  const out = [];
+  for (const [f, n] of m.cn) {
+    if (n < 2) continue;
+    const ratio = Math.log(((n + 1) / (m.nn + 2)) / (((m.cp.get(f) || 0) + 1) / (m.np + 2)));
+    if (ratio > 0.7) out.push([f, ratio]);
+  }
+  out.sort((a, b) => b[1] - a[1]);
+  return out.slice(0, limit).map(([f]) => {
+    const [type, value] = [f.slice(0, 1), f.slice(2)];
+    if (type === "s") return sourceById(value).name;
+    if (type === "c") return catName(value);
+    if (type === "k") return KIND_TAGS[value] || value;
+    return value;
+  });
 }
 
 /* ---------- formato de fechas ---------- */
@@ -211,6 +294,11 @@ function hiddenReason(it) {
         for (const w of tok) if (dt.has(w)) shared++;
         if (shared >= 3 && shared / Math.min(tok.size, dt.size || 1) >= 0.5) { reason = "Parecida a una que ocultaste"; break; }
       }
+      const level = state.settings.autoFilter;
+      if (!reason && level) {
+        const p = junkProb(it);
+        if (p != null && p >= level) reason = `El filtro cree que no te interesa: ${Math.round(p * 100)} %`;
+      }
     }
   }
   cache.set(it.id, reason);
@@ -257,7 +345,9 @@ function openDismissSheet(it, node) {
     el("p", { class: "sheet-note" }, "Lo que ocultes queda guardado en «Ocultas», en el menú, por si quieres recuperarlo."),
     el("div", { class: "option-list" },
       option("Ocultar esta noticia", "También se ocultarán las que cuenten lo mismo", () => {
-        muted.dismissed[it.id] = { id: it.id, title: it.title, source: it.source, link: it.link, date: it.date };
+        muted.dismissed[it.id] = { ...sample(it), link: it.link, date: it.date };
+        liked = liked.filter((x) => x.id !== it.id);
+        store.set("liked", liked);
         const ids = Object.keys(muted.dismissed);
         if (ids.length > 400) delete muted.dismissed[ids[0]];
         done("Noticia ocultada", () => { delete muted.dismissed[it.id]; });
@@ -324,7 +414,10 @@ const leanSwatch = (id) => el("span", { class: "lean-bar mini", "aria-hidden": "
 const STOP = new Set(("para como tras sobre entre desde hasta este esta estos estas pero porque cuando donde " +
   "todo todos toda todas anos dice segun hace puede sera sido tiene tienen nuevo nueva ante contra solo " +
   "mas menos muy otra otro otros otras cada ahora hacer hecho ser estan esta fue han hay sus del las los una " +
-  "unos unas que con por sin les nos asi aunque mientras como quien cual").split(" "));
+  "unos unas que con por sin les nos asi aunque mientras como quien cual " +
+  // inglés (fuentes de tecnología y videojuegos) y restos de los feeds
+  "with that this from have will your their about after into more than what when which were been " +
+  "says said post appeared first read full story also just like they them there here").split(" "));
 
 const tokens = (title) =>
   new Set(normalize(title).split(/[^a-z0-9ñ]+/).filter((w) => w.length > 3 && !STOP.has(w)));
@@ -396,6 +489,9 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
       class: "btn ghost small", onclick: () => {
         if (muted.dismissed[it.id]) delete muted.dismissed[it.id];
         else muted.allow = [...muted.allow.slice(-300), it.id];
+        // Rescatar una noticia enseña al filtro que eso sí te interesa
+        liked = [...liked.filter((x) => x.id !== it.id), sample(it)].slice(-600);
+        store.set("liked", liked);
         saveMuted();
         render();
         toast("Volverá a aparecer en su sección");
@@ -404,7 +500,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
 
   const link = el("a", {
     href: it.link, target: "_blank", rel: "noopener noreferrer",
-    onclick: () => { markRead(it.id); link.closest(".story")?.classList.add("read"); },
+    onclick: () => { markRead(it); link.closest(".story")?.classList.add("read"); },
   },
     el("div", { class: "meta" },
       el("span", { class: "source", style: src.color ? `--c:${src.color}` : null }, src.name),
@@ -425,7 +521,7 @@ function storyNode(it, { lead = false, compact = false, versions = true, hidden 
           const vs = sourceById(v.source);
           return el("a", {
             href: v.link, target: "_blank", rel: "noopener noreferrer", title: v.title,
-            onclick: () => markRead(v.id),
+            onclick: () => markRead(v),
           }, leanBar(vs), vs.name);
         }))
     : null;
@@ -930,6 +1026,12 @@ function pageSettings() {
       toggle("hideAds", "Ocultar publicidad, ofertas y noticias poco relevantes",
         "Contenido patrocinado, chollos, guías de compra y loterías. Siguen disponibles en «Ocultas», en el menú."),
 
+      el("h3", {}, "Filtro automático"),
+      el("div", { class: "setting column" },
+        el("span", {}, "Ocultar lo que el filtro crea que no te interesa", el("small", {}, filterStatus())),
+        el("div", { class: "segmented", role: "group", "aria-label": "Filtro automático" }, ...FILTER_LEVELS.map(([v, label]) =>
+          el("button", { "aria-pressed": String(s.autoFilter === v), onclick: () => setSetting("autoFilter", v) }, label)))),
+
       el("h3", {}, "Actualización"),
       el("div", { class: "setting column" },
         el("span", {}, updated
@@ -946,6 +1048,17 @@ function pageSettings() {
       el("a", { class: "setting link", href: "#/medios" }, el("span", {}, "Medios y fuentes"), svg(ICONS.chevron)),
       el("a", { class: "setting link", href: "#/etiquetas" }, el("span", {}, "Cómo leer las etiquetas"), svg(ICONS.chevron))),
   ];
+}
+
+function filterStatus() {
+  const n = Object.keys(muted.dismissed).length;
+  const p = liked.length + Object.keys(saved).length;
+  if (n < MIN_EXAMPLES || p < MIN_EXAMPLES) {
+    return `Aprende de lo que marcas con «No me interesa» (llevas ${n}) y de lo que abres o guardas (llevas ${p}). ` +
+      `Empieza a funcionar con ${MIN_EXAMPLES} de cada.`;
+  }
+  return `Entrenado con ${n} noticias que no te interesan y ${p} que sí. Lo que oculte aparece en «Ocultas», ` +
+    "y si rescatas alguna, aprende de ello.";
 }
 
 function pageHidden() {
@@ -970,6 +1083,12 @@ function pageHidden() {
         "Lo que la app no te muestra: publicidad y ofertas (si lo tienes activado en ",
         el("a", { href: "#/ajustes" }, "Ajustes"), ") y lo que marcaste con «No me interesa». Puedes recuperar cualquier cosa.")),
     el("section", { class: "block" },
+      el("div", { class: "block-head" }, el("h2", {}, "Filtro automático")),
+      el("p", { class: "section-intro" }, state.settings.autoFilter ? filterStatus() : "Desactivado en ",
+        state.settings.autoFilter ? null : el("a", { href: "#/ajustes" }, "Ajustes")),
+      junkSignals().length ? el("p", { class: "section-intro" }, "Lo que más asocia con lo que no te interesa: ",
+        el("strong", {}, junkSignals().join(", ")), ".") : null),
+    el("section", { class: "block" },
       el("div", { class: "block-head" }, el("h2", {}, "Lo que has silenciado")),
       learned ? el("div", { class: "pills" },
         ...muted.terms.map((t) => unmute(`Tema: ${termLabel(t)}`, () => { muted.terms = muted.terms.filter((x) => x !== t); })),
@@ -981,6 +1100,8 @@ function pageHidden() {
         onclick: () => {
           if (!confirm("¿Olvidar todo lo que has ocultado y silenciado?")) return;
           muted = { dismissed: {}, terms: [], sources: [], allow: [], labels: {} };
+          liked = [];
+          store.set("liked", liked);
           saveMuted(); render();
         },
       }, "Olvidar todo") : null),
@@ -1056,6 +1177,7 @@ function toggleSave(it, btn) {
     toast("Guardada para leer luego");
   }
   store.set("saved", saved);
+  modelCache = null;
   const on = Boolean(saved[it.id]);
   btn.setAttribute("aria-pressed", String(on));
   btn.setAttribute("aria-label", on ? "Quitar de guardadas" : "Guardar noticia");

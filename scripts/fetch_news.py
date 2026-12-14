@@ -122,8 +122,12 @@ def fetch(url: str, timeout: int = 25, retries: int = 2) -> bytes:
 FILLER_RE = re.compile(r"^(leer( m[aá]s)?|seguir leyendo|sigue leyendo|read more|continue reading)\W*$", re.I)
 
 
+POSTED_RE = re.compile(r"\s*(The post .{0,300}? appeared first on .*|La entrada .{0,300}? se public[oó] primero en .*)$", re.I)
+
+
 def clean_summary(text: str) -> str:
     """Descarta resúmenes vacíos o de relleno («Leer», «Seguir leyendo…», restos cortados)."""
+    text = POSTED_RE.sub("", text).strip()
     return "" if len(text) < 25 or FILLER_RE.match(text) else text
 
 

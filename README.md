@@ -20,7 +20,12 @@ aplicaciones y sin servidor propio.
 - **«No me interesa»**: el ojo tachado de cada noticia la oculta junto con las que cuenten lo mismo, o
   silencia un tema (una palabra del titular) o un medio. Todo lo oculto queda en **Ocultas**, en el menú,
   desde donde se puede recuperar. Se guarda solo en tu móvil.
-- **Ajustes**: tamaño de letra, noticias en inglés y filtro de publicidad.
+- **Filtro que aprende**: con lo que marcas como «No me interesa» (y lo que abres o guardas, como
+  ejemplo de lo que sí te interesa) entrena en el propio móvil un clasificador bayesiano. A partir de
+  5 ejemplos de cada tipo oculta solo las noticias que se parecen a lo que descartas, con su porcentaje
+  en **Ocultas**. Nivel *Suave*, *Normal* o *Estricto* (o desactivado) en **Ajustes**. Recuperar una
+  noticia oculta también le enseña.
+- **Ajustes**: tamaño de letra, noticias en inglés, filtro de publicidad y filtro automático.
 - **Buscador**, **noticias guardadas** para leer luego, noticias leídas en gris y **modo oscuro** automático.
 - **Funciona sin conexión** con la última edición descargada.
 

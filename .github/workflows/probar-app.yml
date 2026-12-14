@@ -1,0 +1,44 @@
+name: Probar app
+
+# En cada pull request que toque la app, la abre en un navegador con los datos del repositorio,
+# recorre todas las páginas y usa las funciones principales. Si algo falla, el PR sale en rojo.
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "!app/data/**"
+      - "tests/**"
+      - ".github/workflows/probar-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Probar la app
+        run: npm test
+
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: tests/capturas/
+          if-no-files-found: ignore

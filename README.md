@@ -35,6 +35,8 @@ aplicaciones y sin servidor propio.
   5 ejemplos de cada tipo oculta solo las noticias que se parecen a lo que descartas, con su porcentaje
   en **Ocultas**. Nivel *Suave*, *Normal* o *Estricto* (o desactivado) en **Ajustes**. Recuperar una
   noticia oculta también le enseña.
+- **Lo importante hoy**: arriba en la portada y en su propia página, las historias que cuentan más medios a
+  la vez (agrupando titulares parecidos), con cuántos medios las cubren y enlaces a cada versión.
 - **Tu espacio** (pestaña «Tú»): saludo, tus números (leídas, guardadas, descartadas), **temas que sigues**
   (personas, empresas, productos…; sirve también para vigilar CVE de lo que usas), **medios que sigues**,
   lo que más lees y la lista **Para ti**, que además sale arriba en la portada.
@@ -128,3 +130,14 @@ Para probarla en tu ordenador:
 python3 scripts/fetch_news.py      # descarga las noticias en app/data/
 python3 -m http.server -d app 8000 # y abre http://localhost:8000
 ```
+
+## Pruebas automáticas
+
+En cada pull request se ejecutan dos pruebas en GitHub Actions:
+
+- **Probar fuentes** (`probar-fuentes.yml`): descarga todas las fuentes y resume cuáles responden.
+- **Probar app** (`probar-app.yml`): abre la app en Chromium con los datos del repositorio, recorre todas
+  las páginas y prueba guardar, «No me interesa», buscar, seguir temas, el tema oscuro y la copia de
+  seguridad. También comprueba que `index.html` y `sw.js` piden la misma versión de los archivos.
+
+Para ejecutar la de la app en tu ordenador: `cd tests && npm install && npx playwright install chromium && npm test`.

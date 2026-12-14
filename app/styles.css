@@ -999,3 +999,29 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tab-selects .select { padding: 0 6px; font-size: 15px; }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.danger { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* ---------- lo importante hoy ---------- */
+
+.coverage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.coverage-n {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--card);
+  font-weight: 700;
+}
+.coverage-src {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.coverage-more { color: var(--ink-3); }

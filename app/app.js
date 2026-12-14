@@ -487,6 +487,110 @@ function versionsOf(it) {
   return versionsCache.map.get(it.id) || [];
 }
 
+/* ---------- lo importante hoy ---------- */
+
+/*
+ * Agrupa las noticias que cuentan la misma historia en distintos medios y ordena las historias por
+ * cuántos medios la cubren. Las palabras se ponderan por rareza (IDF): «Gobierno» o «España» casi no
+ * cuentan y «Delcy» o «FortiOS» mucho.
+ */
+let storiesCache = { edition: null, list: [] };
+function stories() {
+  if (storiesCache.edition === state.edition) return storiesCache.list;
+  const pool = (state.edition?.items || [])
+    .filter((i) => !i.kind && !catsOf(i).includes("vulnerabilidades"))
+    .map((it) => ({ it, tok: [...tokens(it.title)] }))
+    .filter((x) => x.tok.length >= 3);
+  const df = new Map();
+  for (const x of pool) for (const w of x.tok) df.set(w, (df.get(w) || 0) + 1);
+  const N = pool.length || 1;
+  const idf = (w) => Math.log(N / (df.get(w) || 1));
+  for (const x of pool) { x.w = new Map(x.tok.map((w) => [w, idf(w)])); x.total = [...x.w.values()].reduce((a, b) => a + b, 0); }
+
+  // Índice invertido: solo se comparan titulares que comparten alguna palabra no demasiado común
+  const index = new Map();
+  pool.forEach((x, i) => { for (const w of x.tok) if (df.get(w) < N * 0.03) (index.get(w) || index.set(w, []).get(w)).push(i); });
+  const parent = pool.map((_, i) => i);
+  const find = (i) => (parent[i] === i ? i : (parent[i] = find(parent[i])));
+  const strength = new Float64Array(pool.length);
+  pool.forEach((a, i) => {
+    const seen = new Set();
+    for (const w of a.tok) for (const j of index.get(w) || []) {
+      if (j <= i || seen.has(j)) continue;
+      seen.add(j);
+      const b = pool[j];
+      if (a.it.source === b.it.source) continue;
+      let shared = 0, n = 0;
+      for (const [t, v] of a.w) if (b.w.has(t)) { shared += v; n++; }
+      const score = shared / Math.min(a.total, b.total);
+      if (n >= 3 && score >= 0.5) {
+        parent[find(i)] = find(j);
+        strength[i] += score; strength[j] += score;
+      }
+    }
+  });
+
+  const groups = new Map();
+  pool.forEach((x, i) => { const r = find(i); (groups.get(r) || groups.set(r, []).get(r)).push({ ...x, s: strength[i] }); });
+  const list = [...groups.values()]
+    .map((g) => ({ members: g.sort((a, b) => b.s - a.s).map((x) => x.it) }))
+    .filter((g) => new Set(g.members.map((m) => m.source)).size >= 3);
+  storiesCache = { edition: state.edition, list };
+  return list;
+}
+
+const editionEnd = () => {
+  const items = state.edition?.items || [];
+  return items.length ? new Date(items.reduce((a, m) => (m.date > a ? m.date : a), "")) : new Date();
+};
+
+/** Las historias de hoy que más medios cubren, ya sin lo que tienes oculto. */
+function topStories(limit = 30) {
+  return stories().map((g) => {
+    const members = g.members.filter((m) => langOk(m) && !hiddenReason(m));
+    const bySource = new Map();
+    for (const m of members) if (!bySource.has(m.source)) bySource.set(m.source, m);
+    const others = [...bySource.values()];
+    // Portada de la historia: la más representativa, mejor en español y con foto
+    const rep = others.find((m) => m.image && (sourceById(m.source).lang || "es") === "es") ||
+      others.find((m) => m.image) || others[0];
+    const newest = members.reduce((a, m) => (m.date > a ? m.date : a), "");
+    return { rep, others: others.filter((m) => m !== rep), n: others.length, newest };
+  })
+    .filter((g) => g.n >= 3)
+    .map((g) => {
+      // Más medios = más importante; lo reciente pesa más (la mitad cada 36 horas)
+      const age = (editionEnd() - new Date(g.newest)) / 3.6e6;
+      return { ...g, score: g.n * 0.5 ** (Math.max(0, age) / 36) };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+}
+
+function storyGroupNode(g, { lead = false } = {}) {
+  const node = storyNode(g.rep, { lead, compact: !lead, versions: false });
+  node.append(el("div", { class: "coverage" },
+    el("span", { class: "coverage-n" }, `${g.n} medios`),
+    ...g.others.slice(0, 6).map((m) => el("a", { class: "coverage-src", href: m.link, target: "_blank", rel: "noopener",
+      onclick: () => markRead(m) }, sourceById(m.source).name || m.source)),
+    g.others.length > 6 ? el("span", { class: "coverage-more" }, `+${g.others.length - 6}`) : null));
+  return node;
+}
+
+function pageImportant() {
+  const list = topStories(30);
+  state.list = [];
+  return [
+    el("div", { class: "section-head" },
+      el("h2", { class: "section-title" }, "Lo importante hoy"),
+      editionBar(),
+      el("p", { class: "section-intro" }, "Las historias que cuentan más medios a la vez, de más a menos. " +
+        "Debajo de cada una, los otros medios que la cubren.")),
+    el("div", { class: "list" }, ...list.map((g, i) => storyGroupNode(g, { lead: i === 0 }))),
+    !list.length ? emptyNode("Aún no hay historias destacadas", "Ninguna noticia de este día la cuentan tres medios o más.") : null,
+  ];
+}
+
 /* ---------- tarjeta de noticia ---------- */
 
 const SEVERITY_TAGS = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
@@ -614,6 +718,7 @@ function parseRoute() {
     case "ajustes": return { name: "settings" };
     case "ocultas": return { name: "hidden" };
     case "yo": return { name: "me" };
+    case "importante": return { name: "important" };
     default: return { name: "home" };
   }
 }
@@ -625,6 +730,13 @@ window.addEventListener("hashchange", () => {
   const next = parseRoute();
   if (routeKey(next) !== routeKey(state.route)) state.filters = { source: "all", lean: "all", kind: "all" };
   state.route = next;
+  // Ir a otra página cierra la búsqueda (si no, seguirías viendo los resultados)
+  if (state.query || !els.search.hidden) {
+    state.query = "";
+    els.searchInput.value = "";
+    els.search.hidden = true;
+    els.btnSearch.setAttribute("aria-expanded", "false");
+  }
   closeDialogs();
   render();
   window.scrollTo(0, 0);
@@ -683,7 +795,7 @@ function renderDrawer() {
   const groups = NAV_GROUPS.map((g) => el("section", {},
     el("h3", {}, g.title),
     ...g.items.map((id) => id === "home"
-      ? item("home", "Portada", "#/")
+      ? [item("home", "Portada", "#/"), item("important", "Lo importante hoy", "#/importante")]
       : item(id, catName(id), `#/s/${id}`, { count: countIn(id), sub: catById(id).parent === "tecnologia" }))));
 
   const mine = el("section", {},
@@ -852,9 +964,16 @@ function pageHome() {
     return out;
   };
 
+  // Lo importante: las historias que más medios cuentan. Si aún no hay, lo último de actualidad.
+  const top = topStories(6);
+  for (const g of top) { used.add(g.rep.id); usedTokens.push(tokens(g.rep.title)); for (const m of g.others) used.add(m.id); }
   const general = mixSources(all.filter((i) => inCat(i, "actualidad") || inCat(i, "politica")));
-  const lead = take(general.filter((i) => i.image && !i.kind), 1);
-  const latest = take(general.filter((i) => !i.kind), 4);
+  const lead = top.length ? [] : take(general.filter((i) => i.image && !i.kind), 1);
+  const latest = top.length ? [] : take(general.filter((i) => !i.kind), 4);
+  const important = top.length ? el("section", { class: "block important" },
+    el("a", { class: "block-head", href: "#/importante" }, el("h2", {}, "Lo importante hoy"), svg(ICONS.chevron)),
+    el("div", { class: "list" }, ...top.map((g, i) => storyGroupNode(g, { lead: i === 0 }))),
+    el("a", { class: "block-more", href: "#/importante" }, "Ver todo lo importante")) : null;
 
   const mine = state.settings.forYou ? take(all.filter((i) => followMatch(i)), 4) : [];
   const forYou = mine.length ? el("section", { class: "block for-you" },
@@ -880,9 +999,10 @@ function pageHome() {
   return [
     el("div", { class: "masthead" },
       el("p", { class: "masthead-title" }, "Mi Periódico"), editionBar()),
-    el("div", { class: "list" },
+    important,
+    lead.length || latest.length ? el("div", { class: "list" },
       ...lead.map((it) => storyNode(it, { lead: true })),
-      ...latest.map((it) => storyNode(it, { compact: true }))),
+      ...latest.map((it) => storyNode(it, { compact: true }))) : null,
     forYou,
     ...blocks,
     opinion.length ? el("section", { class: "block" },
@@ -1362,7 +1482,7 @@ function pageHidden() {
   ];
 }
 
-const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas", me: "Tu espacio" };
+const TITLES = { home: "Mi Periódico", saved: "Guardadas", sources: "Medios", labels: "Etiquetas", settings: "Ajustes", hidden: "Ocultas", me: "Tu espacio", important: "Lo importante" };
 
 function render() {
   const r = state.route;
@@ -1381,6 +1501,7 @@ function render() {
   else if (r.name === "settings") nodes = pageSettings();
   else if (r.name === "hidden") nodes = pageHidden();
   else if (r.name === "me") nodes = pageMe();
+  else if (r.name === "important") nodes = pageImportant();
   else nodes = pageHome();
 
   els.appbarTitle.textContent = state.query ? "Buscar"

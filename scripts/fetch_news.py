@@ -438,7 +438,7 @@ def main() -> int:
         "sources": [
             {"id": f["id"], "name": f["name"], "category": as_list(f.get("category")),
              "color": f.get("color", ""), "lang": f.get("lang", "es"),
-             **{k: f[k] for k in ("type", "lean", "lean_basis") if f.get(k)},
+             **{k: f[k] for k in ("type", "lean", "lean_basis", "country") if f.get(k)},
              **status.get(f["id"], {"ok": False})}
             for f in feeds
         ],

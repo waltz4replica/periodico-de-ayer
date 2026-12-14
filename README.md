@@ -8,9 +8,12 @@ aplicaciones y sin servidor propio.
 - **Varios periódicos juntos**: El País, El Mundo, ABC, La Vanguardia, 20minutos, elDiario.es, RTVE,
   Europa Press, BBC Mundo, Expansión, Marca, Público, infoLibre, El Confidencial, El Español y La Razón.
   Se pueden filtrar por periódico y por orientación.
+- **Prensa de otros países**: France 24, DW, Euronews, CNN en Español e Infobae (en español), y Reuters,
+  AP, The Guardian, Politico Europe y Al Jazeera (en inglés). Salen en Internacional y en Medios, con
+  su país.
 - **Categorías**: Actualidad, Política, Tecnología, IA, Ciberseguridad, Data breaches, Leaks, Videojuegos,
   Móviles y gadgets, Internacional, Economía y Deportes. La app recuerda la última que elegiste.
-- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Xataka Móvil, Una al día,
+- **Fuentes de tecnología**: Xataka, Genbeta, Hipertextual, El País Tecnología, Ars Technica, The Verge, The Register, Xataka Móvil, Una al día,
   WeLiveSecurity, BleepingComputer, The Hacker News, Krebs on Security, The Record, DataBreaches.net,
   Have I Been Pwned, Vandal, 3DJuegos, Eurogamer, Insider Gaming y VGC (las marcadas «EN» están en inglés).
 - **Organizada como una app**: barra inferior (Portada, Política, Tecnología, Juegos, Guardadas), menú

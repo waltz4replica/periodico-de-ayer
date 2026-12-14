@@ -884,7 +884,8 @@ function pageSource() {
     src.lean ? el("span", { class: "intro-lean" }, leanBar(src), leanName(src.lean) +
       (src.lean_basis === "estimacion" ? " (estimación)" : " (según estudios)")) : null,
     TYPE_TAGS[src.type] ? el("span", { class: "tag " + src.type }, TYPE_TAGS[src.type]) : null,
-    src.lang && src.lang !== "es" ? el("span", { class: "lang" }, src.lang) : null);
+    src.lang && src.lang !== "es" ? el("span", { class: "lang" }, src.lang) : null,
+    src.country ? el("span", { class: "country" }, src.country) : null);
   return listPage(src.name, sectionBase(), { intro });
 }
 
@@ -919,7 +920,8 @@ function pageSearch() {
 }
 
 const SOURCE_GROUPS = [
-  { title: "Periódicos y agencias", cats: ["actualidad", "politica", "internacional", "economia", "deportes"] },
+  { title: "Periódicos y agencias", cats: ["actualidad", "politica", "internacional", "economia", "deportes"], local: true },
+  { title: "Prensa de otros países", cats: ["actualidad", "politica", "internacional", "economia", "deportes"] },
   { title: "Tecnología", cats: ["tecnologia", "ia", "moviles"] },
   { title: "Ciberseguridad y data breaches", cats: ["ciberseguridad", "brechas", "leaks"] },
   { title: "Videojuegos", cats: ["videojuegos"] },
@@ -931,7 +933,8 @@ function pageSources() {
   for (const it of state.edition?.items || []) counts.set(it.source, (counts.get(it.source) || 0) + 1);
   const placed = new Set();
   const groups = SOURCE_GROUPS.map((g) => {
-    const list = sources.filter((s) => !placed.has(s.id) && (s.category || []).some((c) => g.cats.includes(c)));
+    const list = sources.filter((s) => !placed.has(s.id) && !(g.local && s.country) &&
+      (s.category || []).some((c) => g.cats.includes(c)));
     list.forEach((s) => placed.add(s.id));
     list.sort((a, b) => ((leanPos(a.lean) + 1 || 9) - (leanPos(b.lean) + 1 || 9)) || a.name.localeCompare(b.name));
     if (!list.length) return null;
@@ -942,7 +945,7 @@ function pageSources() {
         return el("li", {}, el("a", { href: `#/medio/${encodeURIComponent(s.id)}` },
           el("span", { class: "dot", style: `--c:${s.color || "var(--ink-3)"}` }),
           el("span", { class: "source-name" }, s.name,
-            el("small", {}, n ? `${n} noticias en esta edición` : "Sin noticias en esta edición",
+            el("small", {}, s.country ? s.country + " · " : "", n ? `${n} noticias en esta edición` : "Sin noticias en esta edición",
               s.ok === false ? " · no respondió en la última actualización" : "")),
           s.lang && s.lang !== "es" ? el("span", { class: "lang" }, s.lang) : null,
           s.lean ? leanBar(s) : TYPE_TAGS[s.type] ? el("span", { class: "tag " + s.type }, TYPE_TAGS[s.type]) : null,

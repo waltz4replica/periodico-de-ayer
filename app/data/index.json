@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-16T17:01:34+00:00",
+ "updated": "2026-12-16T21:38:12+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -74,7 +74,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "elmundo",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 26
+   "count": 24
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 35
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "publico",
@@ -157,8 +157,8 @@
    "type": "diario",
    "lean": "izquierda",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 40
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "elconfidencial",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "rtve",
@@ -225,8 +225,8 @@
    "color": "#c8102e",
    "lang": "es",
    "type": "publico",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2022-06-09T23:05+00:00); no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 38
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 20
+   "count": 23
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 15
+   "count": 18
   },
   {
    "id": "euronews",
@@ -308,8 +308,8 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: OK; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 22
   },
   {
    "id": "infobae",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 16
+   "count": 17
   },
   {
    "id": "politicoeu",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 33
   },
   {
    "id": "marca",
@@ -417,8 +417,8 @@
    ],
    "color": "#d6001c",
    "lang": "es",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-10T14:09+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 40
   },
   {
    "id": "elpaistec",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 15
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 13
+   "count": 16
   },
   {
    "id": "theverge",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 13
   },
   {
    "id": "lwn",
@@ -550,7 +550,7 @@
    "lang": "es",
    "country": "España",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "githubblog",
@@ -562,7 +562,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "cloudflare",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "id": "bleeping",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 16
+   "count": 18
   },
   {
    "id": "krebs",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 9
   },
   {
    "id": "talos",
@@ -763,7 +763,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "securelist",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 7
+   "count": 29
   },
   {
    "id": "nvd",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 30
+   "count": 29
   },
   {
    "id": "3djuegos",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-16",
-   "count": 2202
+   "count": 2621
   },
   {
    "date": "2026-12-15",

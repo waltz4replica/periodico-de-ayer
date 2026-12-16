@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-16T02:11:50+00:00",
+ "updated": "2026-12-16T06:26:40+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -74,7 +74,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 38
   },
   {
    "id": "elmundo",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 24
+   "count": 25
   },
   {
    "id": "abc",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 40
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 36
+   "count": 34
   },
   {
    "id": "infolibre",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 9
+   "count": 6
   },
   {
    "id": "elespanol",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 28
   },
   {
    "id": "larazon",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 40
+   "count": 38
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 38
+   "count": 36
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 21
+   "count": 20
   },
   {
    "id": "france24",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 22
+   "count": 21
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 22
+   "count": 23
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "politicoeu",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 16
+   "count": 15
   },
   {
    "id": "hipertextual",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 14
+   "count": 12
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 17
   },
   {
    "id": "theverge",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 13
   },
   {
    "id": "muylinux",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 10
+   "count": 8
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 15
+   "count": 13
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 11
+   "count": 8
   },
   {
    "id": "krebs",
@@ -642,7 +642,7 @@
    "color": "#444444",
    "lang": "en",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "id": "therecord",
@@ -715,7 +715,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 6
+   "count": 7
   },
   {
    "id": "securityweek",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 7
   },
   {
    "id": "talos",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 28
+   "count": 27
   },
   {
    "id": "3djuegos",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 4
   },
   {
    "id": "insidergaming",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-16",
-   "count": 1144
+   "count": 1419
   },
   {
    "date": "2026-12-15",

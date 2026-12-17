@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-17T12:50:43+00:00",
+ "updated": "2026-12-17T18:18:41+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 28
+   "count": 25
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 36
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 27
+   "count": 26
   },
   {
    "id": "elconfidencial",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 28
+   "count": 30
   },
   {
    "id": "larazon",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 37
+   "count": 40
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 35
+   "count": 37
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 17
+   "count": 18
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 16
+   "count": 23
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 23
   },
   {
    "id": "infobae",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 22
+   "count": 36
   },
   {
    "id": "marca",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "xataka",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 12
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 13
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 22
+   "count": 25
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 19
+   "count": 13
   },
   {
    "id": "lwn",
@@ -574,7 +574,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 7
   },
   {
    "id": "simonw",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 8
   },
   {
    "id": "bleeping",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 18
+   "count": 24
   },
   {
    "id": "krebs",
@@ -666,7 +666,7 @@
    "type": "publico",
    "country": "España",
    "ok": true,
-   "count": 20
+   "count": 10
   },
   {
    "id": "seguinfo",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "talos",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 7
+   "count": 11
   },
   {
    "id": "insidergaming",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-17",
-   "count": 1827
+   "count": 2349
   },
   {
    "date": "2026-12-16",

@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-17T23:34:01+00:00",
+ "updated": "2026-12-18T12:30:18+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -74,7 +74,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "elmundo",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 27
+   "count": 26
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 39
   },
   {
    "id": "eldiario",
@@ -157,8 +157,8 @@
    "type": "diario",
    "lean": "izquierda",
    "lean_basis": "estimacion",
-   "ok": true,
-   "count": 37
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 27
+   "count": 24
   },
   {
    "id": "elconfidencial",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "id": "elespanol",
@@ -213,8 +213,8 @@
    "type": "diario",
    "lean": "derecha",
    "lean_basis": "estudio",
-   "ok": true,
-   "count": 37
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 503: Service Unavailable; no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "rtve",
@@ -225,8 +225,8 @@
    "color": "#c8102e",
    "lang": "es",
    "type": "publico",
-   "ok": true,
-   "count": 37
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2022-06-09T23:05+00:00); no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 18
+   "count": 16
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 25
+   "count": 22
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: OK; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "error": "no se pudo descargar: HTTP Error 404: OK; no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "infobae",
@@ -336,8 +336,8 @@
    "lang": "en",
    "type": "agencia",
    "country": "Reino Unido",
-   "ok": true,
-   "count": 25
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "apnews",
@@ -349,8 +349,8 @@
    "lang": "en",
    "type": "agencia",
    "country": "Estados Unidos",
-   "ok": true,
-   "count": 23
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 21
+   "count": 22
   },
   {
    "id": "politicoeu",
@@ -406,8 +406,8 @@
    "type": "diario",
    "lean": "centroderecha",
    "lean_basis": "estimacion",
-   "ok": true,
-   "count": 36
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-11-05T03:51+00:00); no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "marca",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "xataka",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 13
+   "count": 8
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 18
+   "count": 13
   },
   {
    "id": "theverge",
@@ -562,7 +562,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "id": "cloudflare",
@@ -715,7 +715,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "id": "securityweek",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 7
+   "count": 3
   },
   {
    "id": "talos",
@@ -751,7 +751,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "unit42",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 28
+   "count": 27
   },
   {
    "id": "nvd",
@@ -857,8 +857,8 @@
    ],
    "color": "#c62828",
    "lang": "es",
-   "ok": true,
-   "count": 29
+   "ok": false,
+   "error": "not well-formed (invalid token): line 1, column 0; no se pudo descargar: HTTP Error 503: Service Unavailable"
   },
   {
    "id": "3djuegos",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 8
   },
   {
    "id": "insidergaming",
@@ -902,13 +902,13 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 8
+   "count": 10
   }
  ],
  "days": [
   {
    "date": "2026-12-18",
-   "count": 1176
+   "count": 1740
   },
   {
    "date": "2026-12-17",

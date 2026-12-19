@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-19T11:52:38+00:00",
+ "updated": "2026-12-19T17:31:11+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "20minutos",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 33
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 22
+   "count": 18
   },
   {
    "id": "elconfidencial",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "id": "elespanol",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 36
+   "count": 40
   },
   {
    "id": "europapress",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 17
+   "count": 18
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 21
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 16
+   "count": 14
   },
   {
    "id": "guardian",
@@ -380,7 +380,7 @@
    "lean_basis": "estimacion",
    "country": "Unión Europea",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 32
+   "count": 30
   },
   {
    "id": "marca",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 11
+   "count": 7
   },
   {
    "id": "elpaistec",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "hipertextual",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 22
+   "count": 16
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 18
+   "count": 16
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 12
+   "count": 9
   },
   {
    "id": "phoronix",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 15
   },
   {
    "id": "muylinux",
@@ -549,8 +549,8 @@
    "color": "#e95420",
    "lang": "es",
    "country": "España",
-   "ok": true,
-   "count": 8
+   "ok": false,
+   "error": "no se pudo descargar: <urlopen error timed out>"
   },
   {
    "id": "githubblog",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 9
+   "count": 11
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 15
+   "count": 12
   },
   {
    "id": "krebs",
@@ -703,7 +703,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 14
   },
   {
    "id": "sansisc",
@@ -715,7 +715,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "securityweek",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 10
   },
   {
    "id": "darkreading",
@@ -820,8 +820,8 @@
    ],
    "color": "#2a6db0",
    "lang": "en",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-12T15:59+00:00)"
   },
   {
    "id": "kev",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 29
+   "count": 30
   },
   {
    "id": "3djuegos",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-19",
-   "count": 1682
+   "count": 1981
   },
   {
    "date": "2026-12-18",

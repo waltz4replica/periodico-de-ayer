@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-19T17:31:11+00:00",
+ "updated": "2026-12-19T22:57:39+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 23
+   "count": 21
   },
   {
    "id": "abc",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "id": "20minutos",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 33
+   "count": 37
   },
   {
    "id": "infolibre",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 11
+   "count": 14
   },
   {
    "id": "elespanol",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "euronews",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 18
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 20
+   "count": 21
   },
   {
    "id": "politicoeu",
@@ -380,7 +380,7 @@
    "lean_basis": "estimacion",
    "country": "Unión Europea",
    "ok": true,
-   "count": 9
+   "count": 8
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 30
+   "count": 18
   },
   {
    "id": "marca",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 7
+   "count": 40
   },
   {
    "id": "elpaistec",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 16
+   "count": 17
   },
   {
    "id": "theverge",
@@ -501,8 +501,8 @@
    "color": "#cc0000",
    "lang": "en",
    "country": "Reino Unido",
-   "ok": true,
-   "count": 16
+   "ok": false,
+   "error": "not well-formed (invalid token): line 7, column 22; sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 16
+   "count": 7
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "phoronix",
@@ -549,8 +549,8 @@
    "color": "#e95420",
    "lang": "es",
    "country": "España",
-   "ok": false,
-   "error": "no se pudo descargar: <urlopen error timed out>"
+   "ok": true,
+   "count": 7
   },
   {
    "id": "githubblog",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 11
+   "count": 8
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 12
+   "count": 9
   },
   {
    "id": "krebs",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 8
   },
   {
    "id": "darkreading",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 30
+   "count": 27
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 27
+   "count": 24
   },
   {
    "id": "eurogamer",
@@ -902,13 +902,13 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 10
+   "count": 9
   }
  ],
  "days": [
   {
    "date": "2026-12-19",
-   "count": 1981
+   "count": 2245
   },
   {
    "date": "2026-12-18",

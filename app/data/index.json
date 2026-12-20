@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-20T17:40:21+00:00",
+ "updated": "2026-12-20T23:25:27+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 23
+   "count": 24
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 39
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "publico",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "elespanol",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 28
   },
   {
    "id": "larazon",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 39
+   "count": 35
   },
   {
    "id": "rtve",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 12
+   "count": 10
   },
   {
    "id": "france24",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 19
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 17
+   "count": 20
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 15
+   "count": 14
   },
   {
    "id": "politicoeu",
@@ -380,7 +380,7 @@
    "lean_basis": "estimacion",
    "country": "Unión Europea",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 39
   },
   {
    "id": "marca",
@@ -489,7 +489,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "theregister",
@@ -501,8 +501,8 @@
    "color": "#cc0000",
    "lang": "en",
    "country": "Reino Unido",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "error": "not well-formed (invalid token): line 7, column 22; sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 12
+   "count": 10
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 7
   },
   {
    "id": "phoronix",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "muylinux",
@@ -549,8 +549,8 @@
    "color": "#e95420",
    "lang": "es",
    "country": "España",
-   "ok": true,
-   "count": 7
+   "ok": false,
+   "error": "no se pudo descargar: <urlopen error timed out>"
   },
   {
    "id": "githubblog",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "bleeping",
@@ -630,8 +630,8 @@
    ],
    "color": "#e04f2e",
    "lang": "en",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-19T07:23+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "krebs",
@@ -847,7 +847,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 40
   },
   {
    "id": "vandal",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 28
+   "count": 19
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 18
+   "count": 17
   },
   {
    "id": "eurogamer",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "insidergaming",
@@ -906,6 +906,10 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-21",
+   "count": 946
+  },
   {
    "date": "2026-12-20",
    "count": 1275

@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-19T22:57:39+00:00",
+ "updated": "2026-12-20T11:58:04+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 39
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 36
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 29
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 18
+   "count": 14
   },
   {
    "id": "elconfidencial",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 14
+   "count": 11
   },
   {
    "id": "elespanol",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 28
   },
   {
    "id": "larazon",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "id": "rtve",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 17
+   "count": 12
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 17
+   "count": 11
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 21
+   "count": 20
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 18
+   "count": 15
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 21
+   "count": 15
   },
   {
    "id": "politicoeu",
@@ -380,7 +380,7 @@
    "lean_basis": "estimacion",
    "country": "Unión Europea",
    "ok": true,
-   "count": 8
+   "count": 4
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 18
+   "count": 27
   },
   {
    "id": "marca",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 16
+   "count": 15
   },
   {
    "id": "hipertextual",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 15
+   "count": 14
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 17
+   "count": 2
   },
   {
    "id": "theverge",
@@ -489,7 +489,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 6
   },
   {
    "id": "theregister",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": false,
-   "error": "not well-formed (invalid token): line 7, column 22; sin noticias recientes (la más nueva: sin fecha)"
+   "error": "no se pudo descargar: HTTP Error 403: Forbidden; sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 7
+   "count": 12
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "phoronix",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 13
   },
   {
    "id": "muylinux",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 3
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 8
+   "count": 2
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 9
+   "count": 3
   },
   {
    "id": "krebs",
@@ -715,7 +715,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 4
+   "count": 2
   },
   {
    "id": "securityweek",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 3
   },
   {
    "id": "darkreading",
@@ -738,8 +738,8 @@
    "color": "#6b1fb1",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": true,
-   "count": 4
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-18T21:36+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "talos",
@@ -820,8 +820,8 @@
    ],
    "color": "#2a6db0",
    "lang": "en",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-12T15:59+00:00)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "kev",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 27
+   "count": 19
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 24
+   "count": 15
   },
   {
    "id": "eurogamer",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 7
   },
   {
    "id": "insidergaming",
@@ -901,11 +901,15 @@
    ],
    "color": "#d81b60",
    "lang": "en",
-   "ok": true,
-   "count": 9
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-18T14:55+00:00); sin noticias recientes (la más nueva: sin fecha)"
   }
  ],
  "days": [
+  {
+   "date": "2026-12-20",
+   "count": 948
+  },
   {
    "date": "2026-12-19",
    "count": 2245

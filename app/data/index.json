@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-22T13:51:14+00:00",
+ "updated": "2026-12-22T19:52:33+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 25
+   "count": 27
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 38
   },
   {
    "id": "eldiario",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 36
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 17
+   "count": 16
   },
   {
    "id": "elconfidencial",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 29
+   "count": 30
   },
   {
    "id": "larazon",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 16
+   "count": 19
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 15
+   "count": 19
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 24
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 18
+   "count": 20
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 17
+   "count": 20
   },
   {
    "id": "politicoeu",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "elpaistec",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 4
+   "count": 5
   },
   {
    "id": "xataka",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "hipertextual",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 13
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 13
+   "count": 17
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 24
+   "count": 25
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 16
+   "count": 13
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 13
   },
   {
    "id": "phoronix",
@@ -550,7 +550,7 @@
    "lang": "es",
    "country": "España",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "githubblog",
@@ -574,7 +574,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 7
   },
   {
    "id": "simonw",
@@ -598,7 +598,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "xatakamovil",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 13
+   "count": 15
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 17
+   "count": 19
   },
   {
    "id": "krebs",
@@ -678,7 +678,7 @@
    "lang": "es",
    "country": "Argentina",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "hackplayers",
@@ -763,7 +763,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "securelist",
@@ -810,7 +810,7 @@
    "color": "#8e1b1b",
    "lang": "en",
    "ok": true,
-   "count": 7
+   "count": 10
   },
   {
    "id": "hibp",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 35
+   "count": 37
   },
   {
    "id": "nvd",
@@ -857,8 +857,8 @@
    ],
    "color": "#c62828",
    "lang": "es",
-   "ok": false,
-   "error": "not well-formed (invalid token): line 1, column 0; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 29
   },
   {
    "id": "3djuegos",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "insidergaming",
@@ -902,13 +902,13 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 8
+   "count": 9
   }
  ],
  "days": [
   {
    "date": "2026-12-22",
-   "count": 1520
+   "count": 2026
   },
   {
    "date": "2026-12-21",

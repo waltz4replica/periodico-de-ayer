@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-24T13:40:39+00:00",
+ "updated": "2026-12-24T19:28:36+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 30
+   "count": 27
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 36
   },
   {
    "id": "eldiario",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 33
+   "count": 39
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 24
+   "count": 22
   },
   {
    "id": "elconfidencial",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 40
+   "count": 37
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 38
+   "count": 36
   },
   {
    "id": "europapress",
@@ -240,7 +240,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "bbcmundo",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 19
+   "count": 20
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 22
+   "count": 20
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 22
+   "count": 20
   },
   {
    "id": "politicoeu",
@@ -380,7 +380,7 @@
    "lean_basis": "estimacion",
    "country": "Unión Europea",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 26
+   "count": 32
   },
   {
    "id": "marca",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 40
+   "count": 30
   },
   {
    "id": "elpaistec",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "hipertextual",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 17
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 14
+   "count": 18
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 11
   },
   {
    "id": "lwn",
@@ -598,7 +598,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 3
   },
   {
    "id": "xatakamovil",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 17
+   "count": 20
   },
   {
    "id": "krebs",
@@ -678,7 +678,7 @@
    "lang": "es",
    "country": "Argentina",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "hackplayers",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "darkreading",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 7
   },
   {
    "id": "talos",
@@ -750,8 +750,8 @@
    "color": "#049fd9",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-17T19:00+00:00)"
   },
   {
    "id": "unit42",
@@ -775,7 +775,7 @@
    "lang": "en",
    "country": "Rusia",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "projectzero",
@@ -821,7 +821,7 @@
    "color": "#2a6db0",
    "lang": "en",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "id": "kev",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 26
+   "count": 27
   },
   {
    "id": "eurogamer",
@@ -902,13 +902,13 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 3
+   "count": 4
   }
  ],
  "days": [
   {
    "date": "2026-12-24",
-   "count": 1657
+   "count": 1958
   },
   {
    "date": "2026-12-23",

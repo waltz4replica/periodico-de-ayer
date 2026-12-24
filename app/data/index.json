@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-23T19:32:02+00:00",
+ "updated": "2026-12-24T00:12:14+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 38
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "publico",
@@ -157,8 +157,8 @@
    "type": "diario",
    "lean": "izquierda",
    "lean_basis": "estimacion",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 404: Not Found; no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 36
   },
   {
    "id": "infolibre",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 38
+   "count": 33
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 19
+   "count": 18
   },
   {
    "id": "france24",
@@ -336,8 +336,8 @@
    "lang": "en",
    "type": "agencia",
    "country": "Reino Unido",
-   "ok": true,
-   "count": 25
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "apnews",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 20
+   "count": 19
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 22
+   "count": 23
   },
   {
    "id": "politicoeu",
@@ -406,8 +406,8 @@
    "type": "diario",
    "lean": "centroderecha",
    "lean_basis": "estimacion",
-   "ok": true,
-   "count": 34
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-11-05T03:51+00:00); no se pudo descargar: HTTP Error 429: Too Many Requests"
   },
   {
    "id": "marca",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "xataka",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 20
+   "count": 17
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 11
+   "count": 7
   },
   {
    "id": "lwn",
@@ -550,7 +550,7 @@
    "lang": "es",
    "country": "España",
    "ok": true,
-   "count": 7
+   "count": 8
   },
   {
    "id": "githubblog",
@@ -574,7 +574,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "simonw",
@@ -586,7 +586,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "huggingface",
@@ -598,7 +598,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 7
+   "count": 5
   },
   {
    "id": "xatakamovil",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 4
   },
   {
    "id": "bleeping",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 19
+   "count": 16
   },
   {
    "id": "krebs",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "talos",
@@ -821,7 +821,7 @@
    "color": "#2a6db0",
    "lang": "en",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "id": "kev",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 19
+   "count": 16
   },
   {
    "id": "nvd",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 29
+   "count": 28
   },
   {
    "id": "3djuegos",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "id": "insidergaming",
@@ -902,10 +902,14 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 7
+   "count": 4
   }
  ],
  "days": [
+  {
+   "date": "2026-12-24",
+   "count": 1038
+  },
   {
    "date": "2026-12-23",
    "count": 2188
@@ -1025,10 +1029,6 @@
   {
    "date": "2026-11-24",
    "count": 1326
-  },
-  {
-   "date": "2026-11-23",
-   "count": 442
   }
  ]
 }

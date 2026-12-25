@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-25T19:16:14+00:00",
+ "updated": "2026-12-25T23:53:34+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -74,7 +74,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 38
   },
   {
    "id": "elmundo",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 29
+   "count": 21
   },
   {
    "id": "abc",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 34
   },
   {
    "id": "eldiario",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 28
   },
   {
    "id": "infolibre",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "id": "elespanol",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 37
+   "count": 39
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 16
+   "count": 13
   },
   {
    "id": "france24",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 19
+   "count": 20
   },
   {
    "id": "infobae",
@@ -349,8 +349,8 @@
    "lang": "en",
    "type": "agencia",
    "country": "Estados Unidos",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 429: Too Many Requests"
+   "ok": true,
+   "count": 21
   },
   {
    "id": "guardian",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "marca",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 39
+   "count": 35
   },
   {
    "id": "elpaistec",
@@ -443,7 +443,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 30
+   "count": 25
   },
   {
    "id": "genbeta",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 4
+   "count": 2
   },
   {
    "id": "arstechnica",
@@ -489,7 +489,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "theregister",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 14
+   "count": 10
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 5
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 13
   },
   {
    "id": "phoronix",
@@ -586,7 +586,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 9
+   "count": 7
   },
   {
    "id": "huggingface",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 6
+   "count": 4
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 13
+   "count": 12
   },
   {
    "id": "krebs",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "darkreading",
@@ -847,7 +847,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 35
+   "count": 32
   },
   {
    "id": "vandal",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 29
+   "count": 14
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 22
+   "count": 19
   },
   {
    "id": "eurogamer",
@@ -906,6 +906,10 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-26",
+   "count": 886
+  },
   {
    "date": "2026-12-25",
    "count": 1746
@@ -1025,10 +1029,6 @@
   {
    "date": "2026-11-26",
    "count": 1445
-  },
-  {
-   "date": "2026-11-25",
-   "count": 1443
   }
  ]
 }

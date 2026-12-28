@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-27T23:44:00+00:00",
+ "updated": "2026-12-28T16:19:09+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -74,7 +74,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 39
   },
   {
    "id": "elmundo",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 28
+   "count": 24
   },
   {
    "id": "abc",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 35
+   "count": 40
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 31
+   "count": 34
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 14
+   "count": 15
   },
   {
    "id": "elconfidencial",
@@ -200,7 +200,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 21
+   "count": 26
   },
   {
    "id": "larazon",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 40
+   "count": 36
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 12
+   "count": 17
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 10
+   "count": 11
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 21
+   "count": 23
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 18
+   "count": 21
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 12
+   "count": 20
   },
   {
    "id": "politicoeu",
@@ -379,8 +379,8 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "country": "Unión Europea",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 403: Forbidden; sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "aljazeera",
@@ -418,7 +418,7 @@
    "color": "#d6001c",
    "lang": "es",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "elpaistec",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 1
+   "count": 2
   },
   {
    "id": "xataka",
@@ -443,7 +443,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 29
+   "count": 30
   },
   {
    "id": "genbeta",
@@ -464,8 +464,8 @@
    ],
    "color": "#111111",
    "lang": "es",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-25T13:00+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 3
   },
   {
    "id": "arstechnica",
@@ -476,8 +476,8 @@
    "color": "#ff4e00",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-25T11:00+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 4
   },
   {
    "id": "theverge",
@@ -489,7 +489,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 4
+   "count": 9
   },
   {
    "id": "theregister",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 2
+   "count": 5
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 13
+   "count": 14
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 5
   },
   {
    "id": "phoronix",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "muylinux",
@@ -574,7 +574,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "simonw",
@@ -586,7 +586,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 7
+   "count": 4
   },
   {
    "id": "huggingface",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 2
+   "count": 4
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 5
+   "count": 7
   },
   {
    "id": "thehackernews",
@@ -630,8 +630,8 @@
    ],
    "color": "#e04f2e",
    "lang": "en",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-26T08:47+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 5
   },
   {
    "id": "krebs",
@@ -666,7 +666,7 @@
    "type": "publico",
    "country": "España",
    "ok": true,
-   "count": 11
+   "count": 1
   },
   {
    "id": "seguinfo",
@@ -715,7 +715,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "id": "securityweek",
@@ -726,8 +726,8 @@
    "color": "#00539b",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-25T12:33+00:00); sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 6
   },
   {
    "id": "darkreading",
@@ -763,7 +763,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "securelist",
@@ -821,7 +821,7 @@
    "color": "#2a6db0",
    "lang": "en",
    "ok": true,
-   "count": 2
+   "count": 4
   },
   {
    "id": "kev",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 21
+   "count": 28
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 21
+   "count": 27
   },
   {
    "id": "eurogamer",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 2
+   "count": 4
   },
   {
    "id": "insidergaming",
@@ -908,7 +908,7 @@
  "days": [
   {
    "date": "2026-12-28",
-   "count": 855
+   "count": 1599
   },
   {
    "date": "2026-12-27",

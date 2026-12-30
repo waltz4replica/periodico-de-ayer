@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-29T20:42:31+00:00",
+ "updated": "2026-12-30T01:18:23+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "id": "20minutos",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 30
   },
   {
    "id": "infolibre",
@@ -186,7 +186,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 11
+   "count": 10
   },
   {
    "id": "elespanol",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 18
+   "count": 16
   },
   {
    "id": "france24",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 15
+   "count": 14
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 24
+   "count": 22
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 17
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 15
+   "count": 13
   },
   {
    "id": "politicoeu",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 27
   },
   {
    "id": "marca",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 7
   },
   {
    "id": "hipertextual",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 9
   },
   {
    "id": "theverge",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 8
+   "count": 9
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 12
+   "count": 10
   },
   {
    "id": "lwn",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 12
   },
   {
    "id": "muylinux",
@@ -574,7 +574,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "id": "simonw",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "bleeping",
@@ -641,8 +641,8 @@
    ],
    "color": "#444444",
    "lang": "en",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-21T23:05+00:00)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "therecord",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 7
   },
   {
    "id": "darkreading",
@@ -763,7 +763,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "securelist",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 11
+   "count": 7
   },
   {
    "id": "nvd",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 27
+   "count": 22
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 27
+   "count": 26
   },
   {
    "id": "eurogamer",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 5
+   "count": 2
   },
   {
    "id": "insidergaming",
@@ -906,6 +906,10 @@
   }
  ],
  "days": [
+  {
+   "date": "2026-12-30",
+   "count": 971
+  },
   {
    "date": "2026-12-29",
    "count": 2122
@@ -1025,10 +1029,6 @@
   {
    "date": "2026-11-30",
    "count": 1049
-  },
-  {
-   "date": "2026-11-29",
-   "count": 1087
   }
  ]
 }

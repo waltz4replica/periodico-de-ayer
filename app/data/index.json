@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2026-12-31T14:18:58+00:00",
+ "updated": "2026-12-31T20:29:03+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 29
+   "count": 26
   },
   {
    "id": "abc",
@@ -116,7 +116,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 40
   },
   {
    "id": "20minutos",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 39
+   "count": 37
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 40
+   "count": 39
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 26
+   "count": 37
   },
   {
    "id": "infolibre",
@@ -172,7 +172,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 19
+   "count": 14
   },
   {
    "id": "elconfidencial",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 40
+   "count": 38
   },
   {
    "id": "europapress",
@@ -240,7 +240,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "bbcmundo",
@@ -279,7 +279,7 @@
    "type": "publico",
    "country": "Alemania",
    "ok": true,
-   "count": 12
+   "count": 13
   },
   {
    "id": "euronews",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 22
+   "count": 23
   },
   {
    "id": "infobae",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 22
+   "count": 21
   },
   {
    "id": "politicoeu",
@@ -379,8 +379,8 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "country": "Unión Europea",
-   "ok": true,
-   "count": 2
+   "ok": false,
+   "error": "no se pudo descargar: HTTP Error 403: Forbidden; sin noticias recientes (la más nueva: 2026-12-30T06:00+00:00)"
   },
   {
    "id": "aljazeera",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 35
   },
   {
    "id": "marca",
@@ -432,7 +432,7 @@
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "xataka",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "hipertextual",
@@ -502,7 +502,7 @@
    "lang": "en",
    "country": "Reino Unido",
    "ok": true,
-   "count": 12
+   "count": 17
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 14
+   "count": 12
   },
   {
    "id": "lwn",
@@ -526,7 +526,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 10
+   "count": 7
   },
   {
    "id": "phoronix",
@@ -597,8 +597,8 @@
    "color": "#ffb000",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": false,
-   "error": "sin noticias recientes (la más nueva: 2026-12-21T18:12+00:00)"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "xatakamovil",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "id": "bleeping",
@@ -620,7 +620,7 @@
    "color": "#1d5c9a",
    "lang": "en",
    "ok": true,
-   "count": 9
+   "count": 11
   },
   {
    "id": "thehackernews",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 13
+   "count": 11
   },
   {
    "id": "krebs",
@@ -678,7 +678,7 @@
    "lang": "es",
    "country": "Argentina",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "id": "hackplayers",
@@ -703,7 +703,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "sansisc",
@@ -727,7 +727,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 7
   },
   {
    "id": "darkreading",
@@ -739,7 +739,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "talos",
@@ -763,7 +763,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 2
+   "count": 3
   },
   {
    "id": "securelist",
@@ -799,7 +799,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 3
+   "count": 4
   },
   {
    "id": "databreaches",
@@ -810,7 +810,7 @@
    "color": "#8e1b1b",
    "lang": "en",
    "ok": true,
-   "count": 9
+   "count": 10
   },
   {
    "id": "hibp",
@@ -821,7 +821,7 @@
    "color": "#2a6db0",
    "lang": "en",
    "ok": true,
-   "count": 4
+   "count": 3
   },
   {
    "id": "kev",
@@ -834,7 +834,7 @@
    "type": "publico",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 15
+   "count": 16
   },
   {
    "id": "nvd",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 29
+   "count": 28
   },
   {
    "id": "3djuegos",
@@ -902,13 +902,13 @@
    "color": "#d81b60",
    "lang": "en",
    "ok": true,
-   "count": 3
+   "count": 4
   }
  ],
  "days": [
   {
    "date": "2026-12-31",
-   "count": 1653
+   "count": 1980
   },
   {
    "date": "2026-12-30",

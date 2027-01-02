@@ -1,6 +1,6 @@
 {
  "title": "Mi Periódico",
- "updated": "2027-01-01T20:47:18+00:00",
+ "updated": "2027-01-02T01:10:58+00:00",
  "categories": [
   {
    "id": "actualidad",
@@ -88,7 +88,7 @@
    "lean": "centroderecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 26
+   "count": 23
   },
   {
    "id": "abc",
@@ -130,7 +130,7 @@
    "lean": "centro",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 35
   },
   {
    "id": "eldiario",
@@ -144,7 +144,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "publico",
@@ -158,7 +158,7 @@
    "lean": "izquierda",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 37
+   "count": 31
   },
   {
    "id": "infolibre",
@@ -214,7 +214,7 @@
    "lean": "derecha",
    "lean_basis": "estudio",
    "ok": true,
-   "count": 38
+   "count": 37
   },
   {
    "id": "rtve",
@@ -226,7 +226,7 @@
    "lang": "es",
    "type": "publico",
    "ok": true,
-   "count": 36
+   "count": 39
   },
   {
    "id": "europapress",
@@ -253,7 +253,7 @@
    "type": "publico",
    "country": "Reino Unido",
    "ok": true,
-   "count": 16
+   "count": 15
   },
   {
    "id": "france24",
@@ -309,7 +309,7 @@
    "lean_basis": "estimacion",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 21
+   "count": 23
   },
   {
    "id": "infobae",
@@ -350,7 +350,7 @@
    "type": "agencia",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 19
+   "count": 21
   },
   {
    "id": "guardian",
@@ -365,7 +365,7 @@
    "lean_basis": "estimacion",
    "country": "Reino Unido",
    "ok": true,
-   "count": 19
+   "count": 17
   },
   {
    "id": "politicoeu",
@@ -407,7 +407,7 @@
    "lean": "centroderecha",
    "lean_basis": "estimacion",
    "ok": true,
-   "count": 26
+   "count": 28
   },
   {
    "id": "marca",
@@ -431,8 +431,8 @@
    "type": "diario",
    "lean": "centroizquierda",
    "lean_basis": "estimacion",
-   "ok": true,
-   "count": 1
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-31T12:00+00:00)"
   },
   {
    "id": "xataka",
@@ -443,7 +443,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 30
+   "count": 23
   },
   {
    "id": "genbeta",
@@ -454,7 +454,7 @@
    "color": "#e5352b",
    "lang": "es",
    "ok": true,
-   "count": 10
+   "count": 7
   },
   {
    "id": "hipertextual",
@@ -465,7 +465,7 @@
    "color": "#111111",
    "lang": "es",
    "ok": true,
-   "count": 4
+   "count": 1
   },
   {
    "id": "arstechnica",
@@ -477,7 +477,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 8
+   "count": 6
   },
   {
    "id": "theverge",
@@ -489,7 +489,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 9
+   "count": 7
   },
   {
    "id": "theregister",
@@ -501,8 +501,8 @@
    "color": "#cc0000",
    "lang": "en",
    "country": "Reino Unido",
-   "ok": false,
-   "error": "no se pudo descargar: HTTP Error 403: Forbidden; sin noticias recientes (la más nueva: sin fecha)"
+   "ok": true,
+   "count": 9
   },
   {
    "id": "hnews",
@@ -514,7 +514,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 13
+   "count": 11
   },
   {
    "id": "lwn",
@@ -538,7 +538,7 @@
    "lang": "en",
    "country": "Estados Unidos",
    "ok": true,
-   "count": 13
+   "count": 11
   },
   {
    "id": "muylinux",
@@ -609,7 +609,7 @@
    "color": "#2b7a3d",
    "lang": "es",
    "ok": true,
-   "count": 2
+   "count": 1
   },
   {
    "id": "bleeping",
@@ -631,7 +631,7 @@
    "color": "#e04f2e",
    "lang": "en",
    "ok": true,
-   "count": 11
+   "count": 8
   },
   {
    "id": "krebs",
@@ -726,8 +726,8 @@
    "color": "#00539b",
    "lang": "en",
    "country": "Estados Unidos",
-   "ok": true,
-   "count": 3
+   "ok": false,
+   "error": "sin noticias recientes (la más nueva: 2026-12-31T10:47+00:00); sin noticias recientes (la más nueva: sin fecha)"
   },
   {
    "id": "darkreading",
@@ -774,8 +774,8 @@
    "color": "#00a88e",
    "lang": "en",
    "country": "Rusia",
-   "ok": false,
-   "error": "no se pudo descargar: <urlopen error timed out>"
+   "ok": true,
+   "count": 1
   },
   {
    "id": "projectzero",
@@ -858,7 +858,7 @@
    "color": "#c62828",
    "lang": "es",
    "ok": true,
-   "count": 25
+   "count": 18
   },
   {
    "id": "3djuegos",
@@ -869,7 +869,7 @@
    "color": "#e5731a",
    "lang": "es",
    "ok": true,
-   "count": 17
+   "count": 14
   },
   {
    "id": "eurogamer",
@@ -880,7 +880,7 @@
    "color": "#1a4d8f",
    "lang": "es",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "id": "insidergaming",
@@ -906,6 +906,10 @@
   }
  ],
  "days": [
+  {
+   "date": "2027-01-02",
+   "count": 880
+  },
   {
    "date": "2027-01-01",
    "count": 1798
@@ -1025,10 +1029,6 @@
   {
    "date": "2026-12-03",
    "count": 1268
-  },
-  {
-   "date": "2026-12-02",
-   "count": 1273
   }
  ]
 }
